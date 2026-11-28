@@ -28,7 +28,7 @@ class AuthController extends Controller
             ! Auth::guard('admin')->attempt([
                 $field => $data['login'],
                 'password' => $data['password'],
-            ], $request->boolean('remember'))
+            ])
         ) {
             return back()
                 ->withInput($request->only('login'))

@@ -25,12 +25,12 @@
 
             @forelse ($teamGroups as $category => $members)
                 <div class="mt-16 first:mt-14">
-                    <div class="flex items-center gap-4" data-reveal>
-                        <h3 class="font-display text-2xl font-medium text-ink-900 sm:text-3xl">
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-4" data-reveal>
+                        <h3 class="min-w-0 break-words font-display text-2xl font-medium text-ink-900 sm:text-3xl">
                             {{ $members->first()->category_label }}
                         </h3>
-                        <span class="h-px flex-1 bg-ink-900/10"></span>
-                        <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-ink-400">
+                        <span class="hidden h-px flex-1 bg-ink-900/10 sm:block"></span>
+                        <span class="shrink-0 whitespace-nowrap text-[10px] font-extrabold uppercase tracking-[0.2em] text-ink-400 sm:text-[11px]">
                             {{ str_pad((string) $members->count(), 2, '0', STR_PAD_LEFT) }} Members
                         </span>
                     </div>

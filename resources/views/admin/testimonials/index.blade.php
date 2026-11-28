@@ -3,9 +3,9 @@
 @section('title', 'Testimonials')
 
 @section('content')
-    <div class="mb-5 flex items-center justify-between">
-        <p class="text-xs text-ink-500">Resident stories displayed on the homepage and project pages.</p>
-        <a href="{{ route('admin.testimonials.create') }}" class="admin-btn admin-btn-primary">
+    <div class="mb-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="min-w-0 text-xs text-ink-500">Resident stories displayed on the homepage and project pages.</p>
+        <a href="{{ route('admin.testimonials.create') }}" class="admin-btn admin-btn-primary w-full shrink-0 sm:w-auto">
             <x-icon name="plus" class="size-4" /> Add Testimonial
         </a>
     </div>
@@ -14,13 +14,13 @@
         @forelse ($testimonials as $testimonial)
             <div class="admin-card flex flex-col">
                 <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-3">
+                    <div class="flex min-w-0 items-center gap-3">
                         @if ($testimonial->image_url)
-                            <img src="{{ $testimonial->image_url }}" alt="{{ $testimonial->name }}" class="size-11 rounded-full object-cover ring-2 ring-brand-100">
+                            <img src="{{ $testimonial->image_url }}" alt="{{ $testimonial->name }}" class="size-11 shrink-0 rounded-full object-cover ring-2 ring-brand-100">
                         @else
                             <span class="grid size-11 shrink-0 place-items-center rounded-full bg-brand-700 text-xs font-extrabold text-white">{{ $testimonial->initials }}</span>
                         @endif
-                        <div>
+                        <div class="min-w-0">
                             <p class="text-sm font-extrabold text-ink-900">{{ $testimonial->name }}</p>
                             <p class="text-[10px] text-ink-400">{{ $testimonial->designation ?: 'Resident' }}</p>
                         </div>
@@ -39,8 +39,8 @@
                 <p class="mt-3 flex-1 text-xs leading-relaxed text-ink-600 line-clamp-3">“{{ $testimonial->message }}”</p>
 
                 <div class="mt-4 flex items-center justify-between border-t border-ink-900/5 pt-3">
-                    <span class="truncate text-[10px] font-semibold text-ink-400">{{ $testimonial->project?->name ?: 'General testimonial' }}</span>
-                    <div class="flex items-center gap-1.5">
+                    <span class="min-w-0 flex-1 truncate text-[10px] font-semibold text-ink-400">{{ $testimonial->project?->name ?: 'General testimonial' }}</span>
+                    <div class="flex shrink-0 items-center gap-1.5">
                         <a href="{{ route('admin.testimonials.edit', $testimonial) }}" class="grid size-8 place-items-center rounded-lg border border-ink-900/10 text-ink-500 transition hover:text-brand-700" title="Edit">
                             <x-icon name="edit" class="size-3.5" />
                         </a>

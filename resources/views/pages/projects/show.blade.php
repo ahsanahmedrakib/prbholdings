@@ -43,8 +43,8 @@
                         <p class="mt-4 max-w-xl font-display text-xl italic text-gold-300">{{ $project->tagline }}</p>
                     @endif
 
-                    <p class="mt-5 flex items-center gap-2 text-sm font-semibold text-white/60">
-                        <x-icon name="pin" class="size-4 text-gold-300" />
+                    <p class="mt-5 flex min-w-0 items-center gap-2 break-words text-sm font-semibold text-white/60">
+                        <x-icon name="pin" class="size-4 shrink-0 text-gold-300" />
                         {{ $project->location }}
                     </p>
 
@@ -229,7 +229,7 @@
                             </div>
                             <div class="absolute inset-0 bg-linear-to-t from-ink-950/75 via-transparent to-transparent"></div>
                             <div class="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
-                                <p class="text-xs font-bold text-white">{{ $image->caption }}</p>
+                                <p class="min-w-0 truncate text-[11px] font-bold text-white sm:text-xs">{{ $image->caption }}</p>
                                 <span class="grid size-8 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur"><x-icon name="image" class="size-3.5" /></span>
                             </div>
                         </button>

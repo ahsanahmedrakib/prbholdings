@@ -60,16 +60,18 @@
                             value="{{ old('login') }}" placeholder="prbholdings" required autofocus
                             autocomplete="username">
                     </div>
-                    <div>
+                    <div x-data="{ visible: false }" class="relative">
                         <label class="field-label text-white/50" for="password">Password</label>
-                        <input class="field-dark" type="password" id="password" name="password" placeholder="••••••••"
-                            required autocomplete="current-password">
+                        <input class="field-dark pr-12" :type="visible ? 'text' : 'password'" id="password" name="password"
+                            placeholder="••••••••" required autocomplete="current-password">
+                        <button type="button" @click="visible = !visible"
+                            class="absolute bottom-3 right-3 grid size-8 place-items-center rounded-lg text-white/50 transition hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-gold-300"
+                            :aria-label="visible ? 'Hide password' : 'Show password'"
+                            :aria-pressed="visible ? 'true' : 'false'">
+                            <x-icon name="eye" class="size-4" x-show="!visible" />
+                            <x-icon name="eye-off" class="size-4" x-show="visible" x-cloak />
+                        </button>
                     </div>
-                    <label class="flex items-center gap-2 text-xs text-white/50">
-                        <input type="checkbox" name="remember"
-                            class="size-4 rounded border-white/20 bg-white/10 text-brand-600 focus:ring-gold-300">
-                        Remember me
-                    </label>
                     <button type="submit" class="btn-accent btn-shine w-full">
                         Sign In
                         <x-icon name="arrow-right" class="size-4" />

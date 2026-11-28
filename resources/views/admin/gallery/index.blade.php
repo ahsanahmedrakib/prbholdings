@@ -3,9 +3,9 @@
 @section('title', 'Gallery')
 
 @section('content')
-    <div class="mb-5 flex items-center justify-between">
-        <p class="text-xs text-ink-500">Images shown on the public gallery page. Upload, reorder, hide or remove them here.</p>
-        <a href="{{ route('admin.gallery.create') }}" class="admin-btn admin-btn-primary">
+    <div class="mb-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="min-w-0 text-xs text-ink-500">Images shown on the public gallery page. Upload, reorder, hide or remove them here.</p>
+        <a href="{{ route('admin.gallery.create') }}" class="admin-btn admin-btn-primary w-full shrink-0 sm:w-auto">
             <x-icon name="plus" class="size-4" /> Add Images
         </a>
     </div>
@@ -30,7 +30,7 @@
                         </span>
                     </div>
                     <div class="flex items-center justify-between gap-3 p-4">
-                        <p class="truncate text-xs font-semibold text-ink-700">{{ $image->caption ?: '—' }}</p>
+                        <p class="min-w-0 flex-1 truncate text-xs font-semibold text-ink-700">{{ $image->caption ?: '—' }}</p>
                         <div class="flex shrink-0 items-center gap-1.5">
                             <a href="{{ route('admin.gallery.edit', $image) }}" class="grid size-8 place-items-center rounded-lg border border-ink-900/10 text-ink-500 transition hover:text-brand-700" title="Edit">
                                 <x-icon name="edit" class="size-3.5" />

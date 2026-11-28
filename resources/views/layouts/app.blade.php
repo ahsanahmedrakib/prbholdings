@@ -78,13 +78,23 @@
     @include('partials.footer')
     @include('partials.floating-actions')
 
-    <div class="lightbox" data-lightbox-modal aria-hidden="true">
+    <div class="lightbox" data-lightbox-modal role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
         <button type="button" data-lightbox-close
-            class="absolute right-5 top-5 grid size-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur transition hover:bg-white/20"
+            class="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur transition hover:bg-white/20 sm:right-5 sm:top-5"
             aria-label="Close image">
             <x-icon name="close" class="size-5" />
         </button>
+        <button type="button" data-lightbox-prev
+            class="absolute left-2 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur transition hover:bg-white/20 sm:left-5 sm:size-12"
+            aria-label="Previous image">
+            <x-icon name="chevron-left" class="size-5" />
+        </button>
         <img data-lightbox-image src="" alt="">
+        <button type="button" data-lightbox-next
+            class="absolute right-2 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-white/10 text-white backdrop-blur transition hover:bg-white/20 sm:right-5 sm:size-12"
+            aria-label="Next image">
+            <x-icon name="chevron-right" class="size-5" />
+        </button>
     </div>
 
     @stack('scripts')

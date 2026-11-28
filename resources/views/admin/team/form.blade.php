@@ -67,14 +67,14 @@
                     <h2 class="text-sm font-extrabold text-ink-900">Photo</h2>
                     <p class="mt-1 text-[11px] text-ink-400">Portrait photos work best (recommended 800×960px or larger).</p>
 
-                    <div class="mt-4 flex flex-wrap items-center gap-4">
+                    <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
                         @if ($member->image_url)
-                            <img src="{{ $member->image_url }}" alt="{{ $member->name }}" class="size-24 rounded-2xl object-cover ring-2 ring-brand-100">
+                            <img src="{{ $member->image_url }}" alt="{{ $member->name }}" class="size-20 shrink-0 rounded-2xl object-cover ring-2 ring-brand-100 sm:size-24">
                         @else
-                            <span class="grid size-24 place-items-center rounded-2xl bg-brand-700 text-lg font-extrabold text-white">{{ $member->initials ?: 'PRB' }}</span>
+                            <span class="grid size-20 shrink-0 place-items-center rounded-2xl bg-brand-700 text-lg font-extrabold text-white sm:size-24">{{ $member->initials ?: 'PRB' }}</span>
                         @endif
 
-                        <div class="min-w-56 flex-1">
+                        <div class="w-full min-w-0 flex-1 sm:min-w-56">
                             <label class="admin-label" for="image_file">Upload photo</label>
                             <input class="admin-input py-2 text-xs file:mr-3 file:rounded-lg file:border-0 file:bg-brand-50 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-brand-800" type="file" id="image_file" name="image_file" accept="image/*">
                         </div>

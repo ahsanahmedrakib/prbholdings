@@ -44,9 +44,9 @@
                             </div>
                             <div class="absolute inset-0 bg-linear-to-t from-ink-950/85 via-ink-950/5 to-transparent opacity-90"></div>
                             <div class="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3 text-white">
-                                <div>
+                                <div class="min-w-0">
                                     <p class="text-[9px] font-extrabold uppercase tracking-[0.2em] text-gold-300">PRB Holdings</p>
-                                    <p class="mt-1 text-xs font-bold">{{ $image->caption ?: 'Project photograph' }}</p>
+                                    <p class="mt-1 truncate text-[11px] font-bold sm:text-xs">{{ $image->caption ?: 'Project photograph' }}</p>
                                 </div>
                                 <span class="grid size-9 shrink-0 place-items-center rounded-full border border-white/25 bg-white/10 backdrop-blur transition duration-500 group-hover:bg-white group-hover:text-brand-800">
                                     <x-icon name="image" class="size-4" />

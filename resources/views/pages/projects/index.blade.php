@@ -25,31 +25,31 @@
                     @endforeach
                 </div>
 
-                <form action="{{ route('projects.index') }}" method="GET" class="flex w-full items-center gap-2 lg:w-auto">
+                <form action="{{ route('projects.index') }}" method="GET" class="flex w-full min-w-0 flex-wrap items-center gap-2 sm:flex-nowrap lg:w-auto">
                     @if ($status)
                         <input type="hidden" name="status" value="{{ $status }}">
                     @endif
-                    <div class="relative flex-1 lg:w-72">
+                    <div class="relative min-w-0 flex-1 lg:w-72">
                         <span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink-400">
                             <x-icon name="search" class="size-4" />
                         </span>
-                        <input type="search" name="q" value="{{ $search }}" placeholder="Search project or location" class="field pl-11">
+                        <input type="search" name="q" value="{{ $search }}" placeholder="Search project or location" class="field w-full min-w-0 pl-11">
                     </div>
-                    <button type="submit" class="btn-primary shrink-0 px-5 py-3 text-xs">Search</button>
+                    <button type="submit" class="btn-primary shrink-0 px-4 py-3 text-xs sm:px-5">Search</button>
                     @if ($search)
-                        <a href="{{ route('projects.index', array_filter(['status' => $status])) }}" class="grid size-11 shrink-0 place-items-center rounded-full border border-ink-900/10 bg-white text-ink-500 transition hover:text-accent-600" aria-label="Clear search">
+                        <a href="{{ route('projects.index', array_filter(['status' => $status])) }}" class="grid size-10 shrink-0 place-items-center rounded-full border border-ink-900/10 bg-white text-ink-500 transition hover:text-accent-600 sm:size-11" aria-label="Clear search">
                             <x-icon name="close" class="size-4" />
                         </a>
                     @endif
                 </form>
             </div>
 
-            <div class="mt-8 flex items-center justify-between">
+            <div class="mt-8 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-xs font-semibold text-ink-500">
                     Showing <span class="font-extrabold text-ink-900">{{ $projects->firstItem() ?? 0 }}–{{ $projects->lastItem() ?? 0 }}</span> of <span class="font-extrabold text-ink-900">{{ $projects->total() }}</span> projects
                 </p>
                 @if ($search)
-                    <p class="text-xs text-ink-400">Results for “{{ $search }}”</p>
+                    <p class="min-w-0 truncate text-xs text-ink-400">Results for “{{ $search }}”</p>
                 @endif
             </div>
 

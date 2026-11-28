@@ -3,9 +3,9 @@
 @section('title', 'Hero Slides')
 
 @section('content')
-    <div class="mb-5 flex items-center justify-between">
-        <p class="text-xs text-ink-500">Slides shown in the homepage hero. Drag-free ordering via the sort value.</p>
-        <a href="{{ route('admin.hero-slides.create') }}" class="admin-btn admin-btn-primary">
+    <div class="mb-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="min-w-0 text-xs text-ink-500">Slides shown in the homepage hero. Drag-free ordering via the sort value.</p>
+        <a href="{{ route('admin.hero-slides.create') }}" class="admin-btn admin-btn-primary w-full shrink-0 sm:w-auto">
             <x-icon name="plus" class="size-4" /> Add Slide
         </a>
     </div>

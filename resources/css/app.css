@@ -229,11 +229,11 @@
     }
 
     .field {
-        @apply w-full rounded-2xl border border-ink-900/10 bg-white px-4 py-3.5 text-sm text-ink-900 shadow-sm transition placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10;
+        @apply w-full rounded-2xl border border-ink-900/10 bg-white px-4 py-3.5 text-sm text-ink-900 shadow-sm transition placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10 max-sm:text-base;
     }
 
     .field-dark {
-        @apply w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3.5 text-sm text-white shadow-sm backdrop-blur transition placeholder:text-white/50 focus:border-gold-300 focus:outline-none focus:ring-4 focus:ring-gold-300/15;
+        @apply w-full rounded-2xl border border-white/15 bg-white/10 px-4 py-3.5 text-sm text-white shadow-sm backdrop-blur transition placeholder:text-white/50 focus:border-gold-300 focus:outline-none focus:ring-4 focus:ring-gold-300/15 max-sm:text-base;
     }
 
     .card-glass {
@@ -347,7 +347,7 @@
 }
 
 .admin-input {
-    @apply w-full rounded-xl border border-ink-900/10 bg-white px-3.5 py-2.5 text-sm text-ink-900 transition placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10;
+    @apply w-full rounded-xl border border-ink-900/10 bg-white px-3.5 py-2.5 text-sm text-ink-900 transition placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10 max-sm:text-base;
 }
 
 .admin-btn {
@@ -578,7 +578,7 @@
 }
 
 .lightbox {
-    @apply fixed inset-0 z-100 hidden items-center justify-center bg-ink-950/95 p-4 backdrop-blur-sm;
+    @apply fixed inset-0 z-100 hidden items-center justify-center bg-ink-950/95 p-3 backdrop-blur-sm sm:p-4 overscroll-contain touch-pan-y;
 }
 
 .lightbox.is-open {
@@ -586,7 +586,10 @@
 }
 
 .lightbox img {
-    @apply max-h-[88vh] max-w-full rounded-2xl object-contain shadow-2xl;
+    width: min(100%, 1200px);
+    height: auto;
+    max-height: calc(100dvh - 6rem);
+    @apply rounded-2xl object-contain shadow-2xl;
 }
 
 .no-scroll {

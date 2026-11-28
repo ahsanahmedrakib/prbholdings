@@ -49,9 +49,9 @@
                                     @endif
                                 </div>
                                 <p class="mt-0.5 truncate text-xs text-ink-500">{{ $message->subject ?: 'General enquiry' }}@if ($message->project) · {{ $message->project->name }}@endif</p>
-                                <p class="mt-1 line-clamp-1 text-[11px] text-ink-400">{{ $message->message }}</p>
+                                <p class="mt-1 line-clamp-2 text-[11px] text-ink-400 sm:line-clamp-1">{{ $message->message }}</p>
                             </div>
-                            <span class="shrink-0 text-[10px] text-ink-400">{{ $message->created_at->diffForHumans() }}</span>
+                            <span class="hidden shrink-0 whitespace-nowrap text-[10px] text-ink-400 sm:inline">{{ $message->created_at->diffForHumans() }}</span>
                         </a>
                     @endforeach
                 </div>
@@ -61,20 +61,20 @@
         <div class="space-y-6">
             <div class="rounded-2xl border border-ink-900/5 bg-white p-5 shadow-sm">
                 <h2 class="text-sm font-extrabold text-ink-900">Quick Actions</h2>
-                <div class="mt-4 grid grid-cols-2 gap-2">
-                    <a href="{{ route('admin.projects.create') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-4 transition hover:border-brand-700/20 hover:bg-brand-50">
+                <div class="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+                    <a href="{{ route('admin.projects.create') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-3 transition hover:border-brand-700/20 hover:bg-brand-50 sm:p-4">
                         <span class="grid size-8 place-items-center rounded-lg bg-white text-brand-700 shadow-sm"><x-icon name="plus" class="size-4" /></span>
                         <span class="text-xs font-bold text-ink-700">Add Project</span>
                     </a>
-                    <a href="{{ route('admin.hero-slides.create') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-4 transition hover:border-brand-700/20 hover:bg-brand-50">
+                    <a href="{{ route('admin.hero-slides.create') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-3 transition hover:border-brand-700/20 hover:bg-brand-50 sm:p-4">
                         <span class="grid size-8 place-items-center rounded-lg bg-white text-brand-700 shadow-sm"><x-icon name="image" class="size-4" /></span>
                         <span class="text-xs font-bold text-ink-700">Add Slide</span>
                     </a>
-                    <a href="{{ route('admin.testimonials.create') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-4 transition hover:border-brand-700/20 hover:bg-brand-50">
+                    <a href="{{ route('admin.testimonials.create') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-3 transition hover:border-brand-700/20 hover:bg-brand-50 sm:p-4">
                         <span class="grid size-8 place-items-center rounded-lg bg-white text-brand-700 shadow-sm"><x-icon name="quote" class="size-4" /></span>
                         <span class="text-xs font-bold text-ink-700">Add Review</span>
                     </a>
-                    <a href="{{ route('admin.settings.edit') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-4 transition hover:border-brand-700/20 hover:bg-brand-50">
+                    <a href="{{ route('admin.settings.edit') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-3 transition hover:border-brand-700/20 hover:bg-brand-50 sm:p-4">
                         <span class="grid size-8 place-items-center rounded-lg bg-white text-brand-700 shadow-sm"><x-icon name="settings" class="size-4" /></span>
                         <span class="text-xs font-bold text-ink-700">Edit Settings</span>
                     </a>

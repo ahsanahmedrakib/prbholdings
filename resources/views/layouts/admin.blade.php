@@ -16,12 +16,12 @@
 </head>
 
 <body class="min-h-screen bg-ink-50 font-sans text-ink-800 antialiased">
-    <div x-data="{ sidebar: false }" class="min-h-screen lg:flex">
+    <div x-data="{ sidebar: false }" class="min-h-screen lg:pl-72">
         <div x-show="sidebar" x-cloak x-transition.opacity
             class="fixed inset-0 z-40 bg-ink-950/60 backdrop-blur-sm lg:hidden" @click="sidebar = false"></div>
 
         <aside x-cloak :class="sidebar ? 'translate-x-0' : '-translate-x-full'"
-            class="admin-scroll admin-sidebar fixed inset-y-0 left-0 z-50 flex w-72 flex-col overflow-y-auto bg-ink-950 text-white transition-transform duration-300 lg:static lg:translate-x-0">
+            class="admin-scroll admin-sidebar fixed inset-y-0 left-0 z-50 flex w-72 flex-col overflow-y-auto overscroll-contain bg-ink-950 text-white transition-transform duration-300 lg:translate-x-0">
             <div class="flex items-center justify-between border-b border-white/10 px-5 py-5">
                 <x-logo :light="true" class="scale-90 origin-left" />
                 <button type="button" @click="sidebar = false"
@@ -97,19 +97,19 @@
             </div>
         </aside>
 
-        <div class="flex min-w-0 flex-1 flex-col">
+        <div class="flex min-h-screen min-w-0 flex-col">
             <header class="sticky top-0 z-30 border-b border-ink-900/5 bg-white/90 backdrop-blur">
-                <div class="flex flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+                <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-4 lg:px-8">
                     <div class="flex items-center gap-3">
                         <button type="button" @click="sidebar = true"
-                            class="grid size-10 place-items-center rounded-xl border border-ink-900/10 bg-white text-ink-700 lg:hidden"
+                            class="grid size-10 shrink-0 place-items-center rounded-xl border border-ink-900/10 bg-white text-ink-700 lg:hidden"
                             aria-label="Open menu">
                             <x-icon name="menu" class="size-5" />
                         </button>
                         <div>
                             <p class="text-[9px] font-extrabold uppercase tracking-[0.28em] text-ink-400">PRB Holdings
                             </p>
-                            <h1 class="mt-1 font-display text-2xl font-medium text-ink-900">@yield('title', 'Dashboard')</h1>
+                            <h1 class="mt-1 font-display text-xl font-medium text-ink-900 sm:text-2xl">@yield('title', 'Dashboard')</h1>
                         </div>
                     </div>
 
@@ -118,13 +118,13 @@
                             class="hidden items-center gap-2 rounded-full border border-ink-900/10 bg-white px-4 py-2 text-xs font-bold text-ink-600 transition hover:text-brand-800 sm:flex">
                             <x-icon name="arrow-up-right" class="size-3.5" /> Live Site
                         </a>
-                        <div class="flex items-center gap-2.5 rounded-full bg-ink-50 py-1.5 pl-1.5 pr-4">
+                        <div class="flex min-w-0 max-w-[9rem] items-center gap-2.5 rounded-full bg-ink-50 py-1.5 pl-1.5 pr-4 sm:max-w-none">
                             <span
-                                class="grid size-8 place-items-center rounded-full bg-brand-700 text-xs font-extrabold text-white">{{ strtoupper(substr(auth('admin')->user()->name ?? 'A', 0, 1)) }}</span>
-                            <div class="leading-tight">
-                                <p class="text-[10px] font-extrabold text-ink-900">{{ auth('admin')->user()->name }}
+                                class="grid size-8 shrink-0 place-items-center rounded-full bg-brand-700 text-xs font-extrabold text-white">{{ strtoupper(substr(auth('admin')->user()->name ?? 'A', 0, 1)) }}</span>
+                            <div class="min-w-0 leading-tight">
+                                <p class="truncate text-[10px] font-extrabold text-ink-900">{{ auth('admin')->user()->name }}
                                 </p>
-                                <p class="text-[9px] text-ink-400">Administrator</p>
+                                <p class="hidden text-[9px] text-ink-400 sm:block">Administrator</p>
                             </div>
                         </div>
                     </div>

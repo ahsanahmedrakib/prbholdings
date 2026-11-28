@@ -30,7 +30,7 @@
         <div class="pattern-dots pointer-events-none absolute -right-10 top-20 size-80 opacity-50"></div>
 
         <div class="container-x relative grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
-            <div class="relative mx-auto w-full max-w-md lg:max-w-none" data-reveal="left" x-data="{ showVideo: false }">
+            <div class="relative mx-auto w-full max-w-md lg:max-w-none" data-reveal="left" x-data="{ showVideo: false, init() { this.$watch('showVideo', value => document.body.classList.toggle('no-scroll', value)); } }">
                 <div class="absolute -left-4 -top-4 size-24 rounded-[1.75rem] border border-brand-700/20"></div>
                 <div class="relative aspect-4/5 overflow-hidden rounded-[2.5rem] shadow-2xl shadow-ink-950/20">
                     <img src="{{ media_url(setting('about_image_main'), 'uploads/projects/shirin-garden/living.jpg') }}"
@@ -54,13 +54,13 @@
 
                 @if (setting('about_video_url'))
                     <div x-show="showVideo" x-cloak @keydown.escape.window="showVideo = false"
-                        class="fixed inset-0 z-80 grid place-items-center bg-ink-950/85 p-4 backdrop-blur-sm">
+                        class="fixed inset-0 z-80 grid place-items-center bg-ink-950/85 p-3 backdrop-blur-sm sm:p-4 overscroll-contain">
                         <button type="button" @click="showVideo = false"
-                            class="absolute right-5 top-5 grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+                            class="absolute right-3 top-3 z-10 grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20 sm:right-5 sm:top-5"
                             aria-label="Close video">
                             <x-icon name="close" class="size-5" />
                         </button>
-                        <div class="relative aspect-video w-full max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl">
+                        <div class="relative aspect-video max-h-[calc(100dvh-6rem)] w-full max-w-4xl overflow-hidden rounded-2xl bg-black shadow-2xl">
                             <template x-if="showVideo">
                                 <iframe src="{{ setting('about_video_url') }}" class="h-full w-full"
                                     allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen

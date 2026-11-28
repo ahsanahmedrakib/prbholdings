@@ -348,30 +348,70 @@ function initLightbox() {
 
     const image = lightbox.querySelector("[data-lightbox-image]");
     const close = lightbox.querySelector("[data-lightbox-close]");
+    const previous = lightbox.querySelector("[data-lightbox-prev]");
+    const next = lightbox.querySelector("[data-lightbox-next]");
+    const triggers = Array.from(document.querySelectorAll("[data-lightbox]"));
+    let currentIndex = -1;
+
+    const showImage = (index) => {
+        const trigger = triggers[index];
+
+        if (!trigger?.dataset.lightbox) {
+            return;
+        }
+
+        currentIndex = index;
+        image.src = trigger.dataset.lightbox;
+        image.alt = trigger.dataset.lightboxAlt || "";
+    };
+
+    const openLightbox = (index) => {
+        showImage(index);
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+    };
 
     const closeLightbox = () => {
         lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
         document.body.classList.remove("no-scroll");
         image.src = "";
+        currentIndex = -1;
     };
 
-    document.querySelectorAll("[data-lightbox]").forEach((trigger) => {
-        trigger.addEventListener("click", (event) => {
-            const src = trigger.dataset.lightbox;
+    const stepImage = (step) => {
+        if (!lightbox.classList.contains("is-open") || triggers.length < 2) {
+            return;
+        }
 
-            if (!src) {
+        showImage((currentIndex + step + triggers.length) % triggers.length);
+    };
+
+    const hasMultipleImages = triggers.length > 1;
+
+    if (previous) {
+        previous.style.display = hasMultipleImages ? "" : "none";
+    }
+
+    if (next) {
+        next.style.display = hasMultipleImages ? "" : "none";
+    }
+
+    triggers.forEach((trigger, index) => {
+        trigger.addEventListener("click", (event) => {
+            if (!trigger.dataset.lightbox) {
                 return;
             }
 
             event.preventDefault();
-            image.src = src;
-            image.alt = trigger.dataset.lightboxAlt || "";
-            lightbox.classList.add("is-open");
-            document.body.classList.add("no-scroll");
+            openLightbox(index);
         });
     });
 
     close?.addEventListener("click", closeLightbox);
+    previous?.addEventListener("click", () => stepImage(-1));
+    next?.addEventListener("click", () => stepImage(1));
 
     lightbox.addEventListener("click", (event) => {
         if (event.target === lightbox) {
@@ -380,8 +420,16 @@ function initLightbox() {
     });
 
     document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && lightbox.classList.contains("is-open")) {
+        if (!lightbox.classList.contains("is-open")) {
+            return;
+        }
+
+        if (event.key === "Escape") {
             closeLightbox();
+        } else if (event.key === "ArrowLeft") {
+            stepImage(-1);
+        } else if (event.key === "ArrowRight") {
+            stepImage(1);
         }
     });
 }

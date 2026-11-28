@@ -5,11 +5,11 @@
 @endphp
 
 <div class="bg-ink-950 text-white">
-    <div class="container-x flex h-10 items-center justify-between gap-4 text-[11px] font-medium text-white/70">
-        <div class="flex items-center gap-5">
-            <a href="tel:{{ $phoneLink }}" class="flex items-center gap-2 transition hover:text-gold-300">
-                <x-icon name="phone" class="size-3.5 text-gold-400" />
-                <span>{{ $phone }}</span>
+    <div class="container-x flex h-10 items-center justify-between gap-2 text-[11px] font-medium text-white/70 sm:gap-4">
+        <div class="flex min-w-0 items-center gap-5">
+            <a href="tel:{{ $phoneLink }}" class="flex min-w-0 items-center gap-2 transition hover:text-gold-300">
+                <x-icon name="phone" class="size-3.5 shrink-0 text-gold-400" />
+                <span class="truncate">{{ $phone }}</span>
             </a>
             <a href="mailto:{{ $email }}" class="hidden items-center gap-2 transition hover:text-gold-300 sm:flex">
                 <x-icon name="mail" class="size-3.5 text-gold-400" />
@@ -33,7 +33,7 @@
 </div>
 
 <header data-site-header class="site-header sticky top-0 z-50 border-b border-ink-900/5 bg-cream/75">
-    <div class="container-x header-inner flex items-center justify-between gap-6 py-2">
+    <div class="container-x header-inner flex items-center justify-between gap-2 py-2 sm:gap-6">
         <x-logo class="relative z-10" />
 
         <nav class="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
@@ -102,10 +102,10 @@
         </div>
 
         <div class="flex items-center gap-2 lg:hidden" x-data="{ open: false }">
-            <a href="tel:{{ $phoneLink }}" class="grid size-10 place-items-center rounded-full bg-brand-700 text-white" aria-label="Call PRB Holdings">
+            <a href="tel:{{ $phoneLink }}" class="grid size-10 shrink-0 place-items-center rounded-full bg-brand-700 text-white" aria-label="Call PRB Holdings">
                 <x-icon name="phone" class="size-4" />
             </a>
-            <button type="button" @click="open = !open" class="grid size-10 place-items-center rounded-full border border-ink-900/10 bg-white text-ink-900" :aria-expanded="open" aria-label="Toggle menu">
+            <button type="button" @click="open = !open" class="grid size-10 shrink-0 place-items-center rounded-full border border-ink-900/10 bg-white text-ink-900" :aria-expanded="open" aria-label="Toggle menu">
                 <x-icon name="menu" class="size-5" x-show="!open" />
                 <x-icon name="close" class="size-5" x-show="open" x-cloak />
             </button>
@@ -120,7 +120,7 @@
                 x-transition:leave-start="opacity-100 translate-y-0"
                 x-transition:leave-end="opacity-0 -translate-y-3"
                 @click.outside="open = false"
-                class="absolute inset-x-3 top-full z-50 mt-2 rounded-3xl border border-ink-900/10 bg-white p-4 shadow-2xl shadow-ink-950/15"
+                class="absolute inset-x-3 top-full z-50 mt-2 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-3xl border border-ink-900/10 bg-white p-4 shadow-2xl shadow-ink-950/15"
             >
                 <nav class="flex flex-col" aria-label="Mobile navigation">
                     <a href="{{ route('home') }}" class="rounded-xl px-4 py-3 text-sm font-bold text-ink-800 transition hover:bg-brand-50 hover:text-brand-800">Home</a>
@@ -139,7 +139,7 @@
                     <a href="{{ route('gallery') }}" class="rounded-xl px-4 py-3 text-sm font-bold text-ink-800 transition hover:bg-brand-50 hover:text-brand-800">Gallery</a>
                     <a href="{{ route('contact') }}" class="rounded-xl px-4 py-3 text-sm font-bold text-ink-800 transition hover:bg-brand-50 hover:text-brand-800">Contact</a>
                 </nav>
-                <div class="mt-3 grid grid-cols-2 gap-2">
+                <div class="mt-3 grid shrink-0 grid-cols-2 gap-2">
                     <a href="tel:{{ $phoneLink }}" class="btn-outline px-4 py-3 text-xs">Call Now</a>
                     <a href="{{ route('contact') }}" class="btn-accent px-4 py-3 text-xs">Book a Visit</a>
                 </div>

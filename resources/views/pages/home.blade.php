@@ -44,9 +44,9 @@
                                             </div>
 
                                             <h1
-                                                class="mt-6 font-display text-[2.65rem] font-medium leading-[0.95] tracking-tight text-white text-balance sm:text-6xl lg:text-[5.2rem] xl:text-[5.8rem]">
+                                                class="mt-6 font-display text-[clamp(2.25rem,10vw,2.65rem)] font-medium leading-[0.95] tracking-tight text-white text-balance sm:text-6xl lg:text-[5.2rem] xl:text-[5.8rem]">
                                                 {{ implode(' ', $titleWords) }}
-                                                <span class="relative whitespace-nowrap italic text-accent-300">
+                                                <span class="relative whitespace-normal break-words italic text-accent-300 sm:whitespace-nowrap">
                                                     {{ $lastWord }}
                                                     <span
                                                         class="absolute -bottom-2 left-0 h-px w-full bg-linear-to-r from-accent-400/80 to-transparent"></span>
@@ -91,16 +91,16 @@
             <div class="absolute inset-x-0 bottom-0 z-20">
                 <div class="container-x pb-4 sm:pb-6">
                     <div
-                        class="hero-menu flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/15 bg-ink-950/55 p-2.5 shadow-2xl shadow-ink-950/40 backdrop-blur-xl sm:p-3">
+                        class="hero-menu flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-white/15 bg-ink-950/55 p-2.5 shadow-2xl shadow-ink-950/40 backdrop-blur-xl sm:gap-3 sm:p-3">
                         <a href="{{ route('projects.index') }}"
-                            class="group flex shrink-0 items-center gap-3 rounded-xl bg-white px-3.5 py-2.5 text-ink-950 transition hover:bg-cream sm:px-4">
+                            class="group flex min-w-0 items-center gap-2 rounded-xl bg-white px-3 py-2.5 text-ink-950 transition hover:bg-cream sm:shrink-0 sm:gap-3 sm:px-4">
                             <span class="grid size-8 place-items-center rounded-lg bg-brand-700 text-white">
                                 <x-icon name="building" class="size-4" />
                             </span>
                             <span class="leading-tight">
                                 <span
                                     class="block text-[8px] font-extrabold uppercase tracking-[0.24em] text-ink-400">Discover</span>
-                                <span class="block text-xs font-extrabold">Explore Projects</span>
+                                <span class="block truncate text-[11px] font-extrabold sm:text-xs">Explore Projects</span>
                             </span>
                             <x-icon name="arrow-up-right"
                                 class="ml-1 size-4 text-brand-700 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -118,7 +118,7 @@
                                 class="rounded-full px-3.5 py-2 text-[11px] font-bold text-white/60 transition hover:bg-white/10 hover:text-white">Ready</a>
                         </div>
 
-                        <div class="flex items-center gap-3 sm:gap-4">
+                        <div class="flex shrink-0 items-center gap-3 sm:gap-4">
                             <div class="hidden items-center gap-2.5 sm:flex">
                                 <span data-hero-current class="font-display text-lg text-white">01</span>
                                 <div class="relative h-px w-10 overflow-hidden bg-white/20">
@@ -131,12 +131,12 @@
 
                             <div class="flex items-center gap-1.5">
                                 <button type="button" data-hero-prev
-                                    class="grid size-10 place-items-center rounded-full border border-white/20 bg-white/5 text-white transition hover:border-accent-300/60 hover:bg-white/10 hover:text-accent-300"
+                                    class="grid size-9 place-items-center rounded-full border border-white/20 bg-white/5 text-white transition hover:border-accent-300/60 hover:bg-white/10 hover:text-accent-300 sm:size-10"
                                     aria-label="Previous slide">
                                     <x-icon name="arrow-left" class="size-4" />
                                 </button>
                                 <button type="button" data-hero-next
-                                    class="grid size-10 place-items-center rounded-full border border-white/20 bg-white/5 text-white transition hover:border-accent-300/60 hover:bg-white/10 hover:text-accent-300"
+                                    class="grid size-9 place-items-center rounded-full border border-white/20 bg-white/5 text-white transition hover:border-accent-300/60 hover:bg-white/10 hover:text-accent-300 sm:size-10"
                                     aria-label="Next slide">
                                     <x-icon name="arrow-right" class="size-4" />
                                 </button>

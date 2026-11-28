@@ -3,9 +3,9 @@
 @section('title', 'Our Team')
 
 @section('content')
-    <div class="mb-5 flex items-center justify-between">
-        <p class="text-xs text-ink-500">Team members displayed on the public Our Team page.</p>
-        <a href="{{ route('admin.team.create') }}" class="admin-btn admin-btn-primary">
+    <div class="mb-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p class="min-w-0 text-xs text-ink-500">Team members displayed on the public Our Team page.</p>
+        <a href="{{ route('admin.team.create') }}" class="admin-btn admin-btn-primary w-full shrink-0 sm:w-auto">
             <x-icon name="plus" class="size-4" /> Add Member
         </a>
     </div>
@@ -14,13 +14,13 @@
         @forelse ($members as $member)
             <div class="admin-card flex flex-col">
                 <div class="flex items-start justify-between gap-3">
-                    <div class="flex items-center gap-3">
+                    <div class="flex min-w-0 items-center gap-3">
                         @if ($member->image_url)
-                            <img src="{{ $member->image_url }}" alt="{{ $member->name }}" class="size-12 rounded-xl object-cover ring-2 ring-brand-100">
+                            <img src="{{ $member->image_url }}" alt="{{ $member->name }}" class="size-12 shrink-0 rounded-xl object-cover ring-2 ring-brand-100">
                         @else
                             <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-brand-700 text-xs font-extrabold text-white">{{ $member->initials }}</span>
                         @endif
-                        <div>
+                        <div class="min-w-0">
                             <p class="text-sm font-extrabold text-ink-900">{{ $member->name }}</p>
                             <p class="text-[10px] text-ink-400">{{ $member->designation ?: 'Team member' }}</p>
                         </div>
@@ -38,8 +38,8 @@
                 <p class="mt-3 flex-1 text-xs leading-relaxed text-ink-600 line-clamp-3">{{ $member->bio ?: 'No biography added yet.' }}</p>
 
                 <div class="mt-4 flex items-center justify-between border-t border-ink-900/5 pt-3">
-                    <span class="truncate text-[10px] font-semibold text-ink-400">{{ $member->email ?: $member->phone ?: 'No contact info' }}</span>
-                    <div class="flex items-center gap-1.5">
+                    <span class="min-w-0 flex-1 truncate text-[10px] font-semibold text-ink-400">{{ $member->email ?: $member->phone ?: 'No contact info' }}</span>
+                    <div class="flex shrink-0 items-center gap-1.5">
                         <a href="{{ route('about.team') }}" target="_blank" class="grid size-8 place-items-center rounded-lg border border-ink-900/10 text-ink-500 transition hover:text-brand-700" title="View page">
                             <x-icon name="eye" class="size-3.5" />
                         </a>

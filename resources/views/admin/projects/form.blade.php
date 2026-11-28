@@ -131,10 +131,10 @@
                             }"
                         >
                             <template x-for="(row, index) in rows" :key="index">
-                                <div class="flex items-center gap-2">
-                                    <input type="text" :name="'apartment_types[' + index + '][type]'" x-model="row.type" class="admin-input flex-1" placeholder="Type A">
-                                    <input type="text" :name="'apartment_types[' + index + '][size]'" x-model="row.size" class="admin-input flex-1" placeholder="1475 Sft.">
-                                    <button type="button" @click="removeRow(index)" class="grid size-9 shrink-0 place-items-center rounded-lg border border-accent-500/15 text-accent-500 transition hover:bg-accent-50" aria-label="Remove type">
+                                <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
+                                    <input type="text" :name="'apartment_types[' + index + '][type]'" x-model="row.type" class="admin-input w-full min-w-0" placeholder="Type A">
+                                    <input type="text" :name="'apartment_types[' + index + '][size]'" x-model="row.size" class="admin-input w-full min-w-0" placeholder="1475 Sft.">
+                                    <button type="button" @click="removeRow(index)" class="grid size-9 shrink-0 place-items-center self-end rounded-lg border border-accent-500/15 text-accent-500 transition hover:bg-accent-50 sm:self-center" aria-label="Remove type">
                                         <x-icon name="trash" class="size-3.5" />
                                     </button>
                                 </div>

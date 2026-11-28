@@ -54,7 +54,7 @@
                     @foreach ($footerProjects as $footerProject)
                         <li>
                             <a href="{{ route('projects.show', $footerProject) }}"
-                                class="text-white/55 transition hover:text-white">
+                                class="break-words text-white/55 transition hover:text-white">
                                 {{ $footerProject->name }}
                             </a>
                         </li>
@@ -67,21 +67,21 @@
                 <ul class="mt-4 space-y-3 text-[13px]">
                     <li class="flex items-start gap-2.5">
                         <x-icon name="pin" class="mt-0.5 size-4 shrink-0 text-accent-400" />
-                        <span class="leading-relaxed text-white/55">{{ setting('address') }}</span>
+                        <span class="min-w-0 break-words leading-relaxed text-white/55">{{ setting('address') }}</span>
                     </li>
                     <li class="flex items-center gap-2.5">
                         <x-icon name="phone" class="size-4 shrink-0 text-accent-400" />
                         <a href="tel:{{ $phoneLink }}"
-                            class="text-white/55 transition hover:text-white">{{ $phone }}</a>
+                            class="min-w-0 break-words text-white/55 transition hover:text-white">{{ $phone }}</a>
                     </li>
                     <li class="flex items-center gap-2.5">
                         <x-icon name="mail" class="size-4 shrink-0 text-accent-400" />
                         <a href="mailto:{{ $email }}"
-                            class="text-white/55 transition hover:text-white">{{ $email }}</a>
+                            class="min-w-0 break-all text-white/55 transition hover:text-white">{{ $email }}</a>
                     </li>
                     <li class="flex items-center gap-2.5">
                         <x-icon name="clock" class="size-4 shrink-0 text-accent-400" />
-                        <span class="text-white/55">{{ setting('office_hours') }}</span>
+                        <span class="min-w-0 break-words text-white/55">{{ setting('office_hours') }}</span>
                     </li>
                 </ul>
             </div>
