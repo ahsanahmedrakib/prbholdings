@@ -15,7 +15,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-ink-50 font-sans text-ink-800 antialiased">
+<body data-admin-panel class="min-h-screen bg-ink-50 font-sans text-ink-800 antialiased">
     <div x-data="{ sidebar: false }" class="min-h-screen lg:pl-72">
         <div x-show="sidebar" x-cloak x-transition.opacity
             class="fixed inset-0 z-40 bg-ink-950/60 backdrop-blur-sm lg:hidden" @click="sidebar = false"></div>
@@ -51,6 +51,10 @@
                 <a href="{{ route('admin.gallery.index') }}"
                     class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.gallery.*') ? 'bg-brand-600 text-white shadow-lg shadow-brand-900/30' : 'text-white/60 hover:bg-white/5 hover:text-white' }}">
                     <x-icon name="image" class="size-4" /> Gallery
+                </a>
+                <a href="{{ route('admin.life-images.index') }}"
+                    class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.life-images.*') ? 'bg-brand-600 text-white shadow-lg shadow-brand-900/30' : 'text-white/60 hover:bg-white/5 hover:text-white' }}">
+                    <x-icon name="sparkles" class="size-4" /> Life at PRB
                 </a>
                 <a href="{{ route('admin.testimonials.index') }}"
                     class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition {{ request()->routeIs('admin.testimonials.*') ? 'bg-brand-600 text-white shadow-lg shadow-brand-900/30' : 'text-white/60 hover:bg-white/5 hover:text-white' }}">
@@ -162,6 +166,44 @@
             <footer class="border-t border-ink-900/5 px-4 py-4 text-center text-[11px] text-ink-400 sm:px-6 lg:px-8">
                 PRB Holdings admin · {{ date('Y') }}
             </footer>
+        </div>
+    </div>
+
+    <div x-data x-show="$store.adminModal.open" x-cloak data-admin-modal
+        @keydown.escape.window="$store.adminModal.close()"
+        class="fixed inset-0 z-90 overflow-y-auto overscroll-contain" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-ink-950/60 backdrop-blur-sm" @click="$store.adminModal.close()"></div>
+        <div class="relative flex min-h-full items-start justify-center p-3 sm:p-6">
+            <div class="relative z-10 my-4 w-full max-w-5xl overflow-hidden rounded-3xl border border-ink-900/5 bg-white shadow-2xl shadow-ink-950/30">
+                <div class="flex items-center justify-between gap-3 border-b border-ink-900/5 px-5 py-4">
+                    <h2 class="font-display text-lg text-ink-900 sm:text-xl" x-text="$store.adminModal.title"></h2>
+                    <button type="button" @click="$store.adminModal.close()"
+                        class="grid size-9 shrink-0 place-items-center rounded-full border border-ink-900/10 text-ink-500 transition hover:bg-ink-50 hover:text-ink-900"
+                        aria-label="Close">
+                        <x-icon name="close" class="size-4" />
+                    </button>
+                </div>
+
+                <div class="max-h-[calc(100dvh-9rem)] overflow-y-auto px-4 py-5 sm:px-5">
+                    <template x-if="$store.adminModal.errors.length">
+                        <div class="mb-4 rounded-2xl border border-accent-500/20 bg-accent-50 px-4 py-3 text-xs text-accent-800">
+                            <p class="flex items-center gap-2 font-extrabold"><x-icon name="close" class="size-4" />
+                                Please fix the following:</p>
+                            <ul class="mt-2 list-inside list-disc space-y-1">
+                                <template x-for="error in $store.adminModal.errors" :key="error">
+                                    <li x-text="error"></li>
+                                </template>
+                            </ul>
+                        </div>
+                    </template>
+
+                    <div x-show="$store.adminModal.loading" class="flex items-center justify-center py-20">
+                        <span class="size-6 animate-spin rounded-full border-2 border-ink-200 border-t-brand-700"></span>
+                    </div>
+
+                    <div x-show="! $store.adminModal.loading" x-html="$store.adminModal.html"></div>
+                </div>
+            </div>
         </div>
     </div>
 

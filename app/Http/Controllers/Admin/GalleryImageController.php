@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\GalleryImage;
 use App\Support\ImageUpload;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -28,7 +29,7 @@ class GalleryImageController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'caption' => ['nullable', 'string', 'max:150'],
@@ -48,7 +49,12 @@ class GalleryImageController extends Controller
             ]);
         }
 
-        return redirect()->route('admin.gallery.index')->with('success', 'Gallery images uploaded successfully.');
+        return $this->adminRedirect($request, 'Gallery images uploaded successfully.', 'admin.gallery.index');
+    }
+
+    public function show(GalleryImage $gallery): View
+    {
+        return view('admin.gallery.show', ['image' => $gallery]);
     }
 
     public function edit(GalleryImage $gallery): View
@@ -56,7 +62,7 @@ class GalleryImageController extends Controller
         return view('admin.gallery.form', ['image' => $gallery]);
     }
 
-    public function update(Request $request, GalleryImage $gallery): RedirectResponse
+    public function update(Request $request, GalleryImage $gallery): RedirectResponse|JsonResponse
     {
         $validated = $request->validate([
             'caption' => ['nullable', 'string', 'max:150'],
@@ -72,14 +78,21 @@ class GalleryImageController extends Controller
         $validated['is_active'] = $request->boolean('is_active');
         $gallery->update($validated);
 
-        return redirect()->route('admin.gallery.index')->with('success', 'Gallery image updated successfully.');
+        return $this->adminRedirect($request, 'Gallery image updated successfully.', 'admin.gallery.index');
     }
 
-    public function destroy(GalleryImage $gallery): RedirectResponse
+    public function toggle(Request $request, GalleryImage $gallery): RedirectResponse|JsonResponse
+    {
+        $gallery->update(['is_active' => ! $gallery->is_active]);
+
+        return $this->adminRedirect($request, 'Gallery image status updated.', 'admin.gallery.index');
+    }
+
+    public function destroy(Request $request, GalleryImage $gallery): RedirectResponse|JsonResponse
     {
         ImageUpload::delete($gallery->image);
         $gallery->delete();
 
-        return redirect()->route('admin.gallery.index')->with('success', 'Gallery image deleted successfully.');
+        return $this->adminRedirect($request, 'Gallery image deleted successfully.', 'admin.gallery.index');
     }
 }

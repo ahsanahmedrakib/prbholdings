@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Project;
 use App\Models\Testimonial;
 use App\Support\ImageUpload;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -31,7 +32,7 @@ class TestimonialController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $validated = $this->validateTestimonial($request);
         $validated['image'] = ImageUpload::store($request->file('image_file'), 'testimonials', 'client');
@@ -39,7 +40,14 @@ class TestimonialController extends Controller
 
         Testimonial::create($validated);
 
-        return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial created successfully.');
+        return $this->adminRedirect($request, 'Testimonial created successfully.', 'admin.testimonials.index');
+    }
+
+    public function show(Testimonial $testimonial): View
+    {
+        $testimonial->load('project');
+
+        return view('admin.testimonials.show', compact('testimonial'));
     }
 
     public function edit(Testimonial $testimonial): View
@@ -50,7 +58,7 @@ class TestimonialController extends Controller
         ]);
     }
 
-    public function update(Request $request, Testimonial $testimonial): RedirectResponse
+    public function update(Request $request, Testimonial $testimonial): RedirectResponse|JsonResponse
     {
         $validated = $this->validateTestimonial($request);
 
@@ -62,15 +70,22 @@ class TestimonialController extends Controller
         $validated['is_active'] = $request->boolean('is_active');
         $testimonial->update($validated);
 
-        return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial updated successfully.');
+        return $this->adminRedirect($request, 'Testimonial updated successfully.', 'admin.testimonials.index');
     }
 
-    public function destroy(Testimonial $testimonial): RedirectResponse
+    public function toggle(Request $request, Testimonial $testimonial): RedirectResponse|JsonResponse
+    {
+        $testimonial->update(['is_active' => ! $testimonial->is_active]);
+
+        return $this->adminRedirect($request, 'Testimonial status updated.', 'admin.testimonials.index');
+    }
+
+    public function destroy(Request $request, Testimonial $testimonial): RedirectResponse|JsonResponse
     {
         ImageUpload::delete($testimonial->image);
         $testimonial->delete();
 
-        return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial deleted successfully.');
+        return $this->adminRedirect($request, 'Testimonial deleted successfully.', 'admin.testimonials.index');
     }
 
     private function validateTestimonial(Request $request): array

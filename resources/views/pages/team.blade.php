@@ -50,7 +50,7 @@
                                         </div>
                                     @endif
                                     <div class="absolute inset-0 bg-linear-to-t from-ink-950/80 via-transparent to-transparent"></div>
-                                    <span class="absolute left-4 top-4 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.16em] text-white backdrop-blur-md">
+                                    <span class="absolute left-4 top-4 inline-flex items-center rounded-full border border-white/20 bg-ink-950/75 px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[0.16em] text-white shadow-sm backdrop-blur-md">
                                         {{ $member->category_label }}
                                     </span>
                                 </div>
@@ -102,7 +102,7 @@
         </div>
     </section>
 
-    <section class="relative overflow-hidden bg-brand-800 py-16 text-white lg:py-20">
+    <section class="cta-background relative overflow-hidden bg-brand-800 py-16 text-white lg:py-20" style="background-image: url('{{ asset('uploads/office/prb-1.jpeg') }}')">
         <div class="pattern-grid pointer-events-none absolute inset-0 opacity-30"></div>
         <div class="container-x relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div>

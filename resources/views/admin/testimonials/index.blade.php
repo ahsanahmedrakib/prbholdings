@@ -5,9 +5,9 @@
 @section('content')
     <div class="mb-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p class="min-w-0 text-xs text-ink-500">Resident stories displayed on the homepage and project pages.</p>
-        <a href="{{ route('admin.testimonials.create') }}" class="admin-btn admin-btn-primary w-full shrink-0 sm:w-auto">
+        <button type="button" @click="$store.adminModal.show('{{ route('admin.testimonials.create') }}', 'New Testimonial')" class="admin-btn admin-btn-primary w-full shrink-0 sm:w-auto">
             <x-icon name="plus" class="size-4" /> Add Testimonial
-        </a>
+        </button>
     </div>
 
     <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -25,9 +25,7 @@
                             <p class="text-[10px] text-ink-400">{{ $testimonial->designation ?: 'Resident' }}</p>
                         </div>
                     </div>
-                    @if (! $testimonial->is_active)
-                        <span class="rounded-full bg-ink-100 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wide text-ink-500">Hidden</span>
-                    @endif
+                    <x-admin-active-toggle :url="route('admin.testimonials.toggle', $testimonial)" :active="$testimonial->is_active" :label="$testimonial->name" class="shrink-0" />
                 </div>
 
                 <div class="mt-3 flex items-center gap-0.5 text-gold-500">
@@ -40,16 +38,13 @@
 
                 <div class="mt-4 flex items-center justify-between border-t border-ink-900/5 pt-3">
                     <span class="min-w-0 flex-1 truncate text-[10px] font-semibold text-ink-400">{{ $testimonial->project?->name ?: 'General testimonial' }}</span>
-                    <div class="flex shrink-0 items-center gap-1.5">
-                        <a href="{{ route('admin.testimonials.edit', $testimonial) }}" class="grid size-8 place-items-center rounded-lg border border-ink-900/10 text-ink-500 transition hover:text-brand-700" title="Edit">
-                            <x-icon name="edit" class="size-3.5" />
-                        </a>
+                    <div class="flex shrink-0 items-center gap-2">
+                        <x-admin-action-button variant="view" icon="eye" label="View" x-on:click="$store.adminModal.show('{{ route('admin.testimonials.show', $testimonial) }}', 'Testimonial')" />
+                        <x-admin-action-button variant="edit" icon="edit" label="Edit" x-on:click="$store.adminModal.show('{{ route('admin.testimonials.edit', $testimonial) }}', 'Edit Testimonial')" />
                         <form method="POST" action="{{ route('admin.testimonials.destroy', $testimonial) }}" onsubmit="return confirm('Delete this testimonial?');">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="grid size-8 place-items-center rounded-lg border border-accent-500/15 text-accent-500 transition hover:bg-accent-50" title="Delete">
-                                <x-icon name="trash" class="size-3.5" />
-                            </button>
+                            <x-admin-action-button type="submit" variant="delete" icon="trash" label="Delete" />
                         </form>
                     </div>
                 </div>
@@ -58,7 +53,7 @@
             <div class="col-span-full rounded-2xl border border-dashed border-ink-900/15 bg-white px-6 py-16 text-center">
                 <span class="mx-auto grid size-12 place-items-center rounded-full bg-ink-50 text-ink-400"><x-icon name="quote" class="size-5" /></span>
                 <p class="mt-3 text-sm font-semibold text-ink-600">No testimonials yet</p>
-                <a href="{{ route('admin.testimonials.create') }}" class="admin-btn admin-btn-primary mt-4">Add a testimonial</a>
+                <button type="button" @click="$store.adminModal.show('{{ route('admin.testimonials.create') }}', 'New Testimonial')" class="admin-btn admin-btn-primary mt-4">Add a testimonial</button>
             </div>
         @endforelse
     </div>

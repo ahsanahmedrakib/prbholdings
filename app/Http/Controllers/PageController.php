@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\GalleryImage;
+use App\Models\LifeImage;
 use App\Models\Project;
 use App\Models\TeamMember;
 use Illuminate\View\View;
@@ -31,6 +32,13 @@ class PageController extends Controller
             ->sortBy(fn ($group, $category) => array_search($category, array_keys(TeamMember::CATEGORIES), true));
 
         return view('pages.team', compact('members', 'teamGroups'));
+    }
+
+    public function life(): View
+    {
+        $images = LifeImage::query()->active()->get();
+
+        return view('pages.life', compact('images'));
     }
 
     public function privacy(): View

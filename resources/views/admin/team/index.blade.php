@@ -5,9 +5,9 @@
 @section('content')
     <div class="mb-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p class="min-w-0 text-xs text-ink-500">Team members displayed on the public Our Team page.</p>
-        <a href="{{ route('admin.team.create') }}" class="admin-btn admin-btn-primary w-full shrink-0 sm:w-auto">
+        <button type="button" @click="$store.adminModal.show('{{ route('admin.team.create') }}', 'New Team Member')" class="admin-btn admin-btn-primary w-full shrink-0 sm:w-auto">
             <x-icon name="plus" class="size-4" /> Add Member
-        </a>
+        </button>
     </div>
 
     <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -25,9 +25,7 @@
                             <p class="text-[10px] text-ink-400">{{ $member->designation ?: 'Team member' }}</p>
                         </div>
                     </div>
-                    @if (! $member->is_active)
-                        <span class="rounded-full bg-ink-100 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wide text-ink-500">Hidden</span>
-                    @endif
+                    <x-admin-active-toggle :url="route('admin.team.toggle', $member)" :active="$member->is_active" :label="$member->name" class="shrink-0" />
                 </div>
 
                 <div class="mt-3 flex flex-wrap items-center gap-1.5">
@@ -39,19 +37,13 @@
 
                 <div class="mt-4 flex items-center justify-between border-t border-ink-900/5 pt-3">
                     <span class="min-w-0 flex-1 truncate text-[10px] font-semibold text-ink-400">{{ $member->email ?: $member->phone ?: 'No contact info' }}</span>
-                    <div class="flex shrink-0 items-center gap-1.5">
-                        <a href="{{ route('about.team') }}" target="_blank" class="grid size-8 place-items-center rounded-lg border border-ink-900/10 text-ink-500 transition hover:text-brand-700" title="View page">
-                            <x-icon name="eye" class="size-3.5" />
-                        </a>
-                        <a href="{{ route('admin.team.edit', $member) }}" class="grid size-8 place-items-center rounded-lg border border-ink-900/10 text-ink-500 transition hover:text-brand-700" title="Edit">
-                            <x-icon name="edit" class="size-3.5" />
-                        </a>
+                    <div class="flex shrink-0 items-center gap-2">
+                        <x-admin-action-button variant="view" icon="eye" label="View" x-on:click="$store.adminModal.show('{{ route('admin.team.show', $member) }}', 'Team Member')" />
+                        <x-admin-action-button variant="edit" icon="edit" label="Edit" x-on:click="$store.adminModal.show('{{ route('admin.team.edit', $member) }}', 'Edit Team Member')" />
                         <form method="POST" action="{{ route('admin.team.destroy', $member) }}" onsubmit="return confirm('Delete this team member?');">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" class="grid size-8 place-items-center rounded-lg border border-accent-500/15 text-accent-500 transition hover:bg-accent-50" title="Delete">
-                                <x-icon name="trash" class="size-3.5" />
-                            </button>
+                            <x-admin-action-button type="submit" variant="delete" icon="trash" label="Delete" />
                         </form>
                     </div>
                 </div>
@@ -60,7 +52,7 @@
             <div class="col-span-full rounded-2xl border border-dashed border-ink-900/15 bg-white px-6 py-16 text-center">
                 <span class="mx-auto grid size-12 place-items-center rounded-full bg-ink-50 text-ink-400"><x-icon name="users" class="size-5" /></span>
                 <p class="mt-3 text-sm font-semibold text-ink-600">No team members yet</p>
-                <a href="{{ route('admin.team.create') }}" class="admin-btn admin-btn-primary mt-4">Add the first member</a>
+                <button type="button" @click="$store.adminModal.show('{{ route('admin.team.create') }}', 'New Team Member')" class="admin-btn admin-btn-primary mt-4">Add the first member</button>
             </div>
         @endforelse
     </div>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\HeroSlide;
 use App\Support\ImageUpload;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -28,7 +29,7 @@ class HeroSlideController extends Controller
         return view('admin.hero-slides.form', compact('slide'));
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $validated = $this->validateSlide($request, true);
         $validated['image'] = ImageUpload::store($request->file('image_file'), 'hero-slides', 'slide');
@@ -36,7 +37,12 @@ class HeroSlideController extends Controller
 
         HeroSlide::create($validated);
 
-        return redirect()->route('admin.hero-slides.index')->with('success', 'Hero slide created successfully.');
+        return $this->adminRedirect($request, 'Hero slide created successfully.', 'admin.hero-slides.index');
+    }
+
+    public function show(HeroSlide $heroSlide): View
+    {
+        return view('admin.hero-slides.show', ['slide' => $heroSlide]);
     }
 
     public function edit(HeroSlide $heroSlide): View
@@ -44,7 +50,7 @@ class HeroSlideController extends Controller
         return view('admin.hero-slides.form', ['slide' => $heroSlide]);
     }
 
-    public function update(Request $request, HeroSlide $heroSlide): RedirectResponse
+    public function update(Request $request, HeroSlide $heroSlide): RedirectResponse|JsonResponse
     {
         $validated = $this->validateSlide($request, false);
 
@@ -56,15 +62,22 @@ class HeroSlideController extends Controller
         $validated['is_active'] = $request->boolean('is_active');
         $heroSlide->update($validated);
 
-        return redirect()->route('admin.hero-slides.index')->with('success', 'Hero slide updated successfully.');
+        return $this->adminRedirect($request, 'Hero slide updated successfully.', 'admin.hero-slides.index');
     }
 
-    public function destroy(HeroSlide $heroSlide): RedirectResponse
+    public function toggle(Request $request, HeroSlide $heroSlide): RedirectResponse|JsonResponse
+    {
+        $heroSlide->update(['is_active' => ! $heroSlide->is_active]);
+
+        return $this->adminRedirect($request, 'Hero slide status updated.', 'admin.hero-slides.index');
+    }
+
+    public function destroy(Request $request, HeroSlide $heroSlide): RedirectResponse|JsonResponse
     {
         ImageUpload::delete($heroSlide->image);
         $heroSlide->delete();
 
-        return redirect()->route('admin.hero-slides.index')->with('success', 'Hero slide deleted successfully.');
+        return $this->adminRedirect($request, 'Hero slide deleted successfully.', 'admin.hero-slides.index');
     }
 
     private function validateSlide(Request $request, bool $imageRequired): array

@@ -508,7 +508,7 @@ function initAdminLoading() {
     });
 
     document.addEventListener("submit", (event) => {
-        if (event.defaultPrevented) {
+        if (event.defaultPrevented || event.target.closest("[data-admin-modal]")) {
             return;
         }
 
@@ -529,6 +529,86 @@ document.addEventListener("DOMContentLoaded", () => {
     initTeamSlider();
     initLightbox();
     initBackToTop();
+});
+
+Alpine.store("adminModal", {
+    open: false,
+    loading: false,
+    title: "",
+    html: "",
+    errors: [],
+
+    async show(url, title = "") {
+        this.title = title;
+        this.errors = [];
+        this.html = "";
+        this.open = true;
+        this.loading = true;
+        document.body.classList.add("no-scroll");
+
+        try {
+            const response = await fetch(url, {
+                headers: { "X-Requested-With": "XMLHttpRequest" },
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to load");
+            }
+
+            this.html = await response.text();
+        } catch {
+            this.errors = ["Unable to load this form. Please try again."];
+        } finally {
+            this.loading = false;
+        }
+    },
+
+    close() {
+        this.open = false;
+        this.loading = false;
+        this.html = "";
+        this.errors = [];
+        document.body.classList.remove("no-scroll");
+    },
+
+    async submit(form) {
+        this.errors = [];
+        this.loading = true;
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest",
+                    Accept: "application/json",
+                },
+            });
+
+            if (response.status === 422) {
+                const data = await response.json();
+                this.errors = Object.values(data.errors || {}).flat();
+                return;
+            }
+
+            if (!response.ok) {
+                this.errors = ["Something went wrong. Please try again."];
+                return;
+            }
+
+            const data = await response.json();
+
+            if (data.redirect) {
+                window.location.href = data.redirect;
+            } else {
+                window.location.reload();
+            }
+        } catch {
+            this.errors = ["Network error. Please try again."];
+        } finally {
+            this.loading = false;
+        }
+    },
 });
 
 Alpine.start();

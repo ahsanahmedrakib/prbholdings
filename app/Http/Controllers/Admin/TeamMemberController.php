@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\TeamMember;
 use App\Support\ImageUpload;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -30,7 +31,7 @@ class TeamMemberController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $validated = $this->validateMember($request);
         $validated['image'] = ImageUpload::store($request->file('image_file'), 'team', 'member');
@@ -38,7 +39,12 @@ class TeamMemberController extends Controller
 
         TeamMember::create($validated);
 
-        return redirect()->route('admin.team.index')->with('success', 'Team member created successfully.');
+        return $this->adminRedirect($request, 'Team member created successfully.', 'admin.team.index');
+    }
+
+    public function show(TeamMember $team): View
+    {
+        return view('admin.team.show', ['member' => $team]);
     }
 
     public function edit(TeamMember $team): View
@@ -49,7 +55,7 @@ class TeamMemberController extends Controller
         ]);
     }
 
-    public function update(Request $request, TeamMember $team): RedirectResponse
+    public function update(Request $request, TeamMember $team): RedirectResponse|JsonResponse
     {
         $validated = $this->validateMember($request);
 
@@ -61,15 +67,22 @@ class TeamMemberController extends Controller
         $validated['is_active'] = $request->boolean('is_active');
         $team->update($validated);
 
-        return redirect()->route('admin.team.index')->with('success', 'Team member updated successfully.');
+        return $this->adminRedirect($request, 'Team member updated successfully.', 'admin.team.index');
     }
 
-    public function destroy(TeamMember $team): RedirectResponse
+    public function toggle(Request $request, TeamMember $team): RedirectResponse|JsonResponse
+    {
+        $team->update(['is_active' => ! $team->is_active]);
+
+        return $this->adminRedirect($request, 'Team member status updated.', 'admin.team.index');
+    }
+
+    public function destroy(Request $request, TeamMember $team): RedirectResponse|JsonResponse
     {
         ImageUpload::delete($team->image);
         $team->delete();
 
-        return redirect()->route('admin.team.index')->with('success', 'Team member deleted successfully.');
+        return $this->adminRedirect($request, 'Team member deleted successfully.', 'admin.team.index');
     }
 
     private function validateMember(Request $request): array

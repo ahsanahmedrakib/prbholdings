@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Project;
 use App\Models\ProjectImage;
 use App\Support\ImageUpload;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -42,7 +43,7 @@ class ProjectController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $validated = $this->validateProject($request);
         $data = $this->payload($request, $validated);
@@ -55,8 +56,14 @@ class ProjectController extends Controller
 
         $this->storeImages($project, $request);
 
-        return redirect()->route('admin.projects.edit', $project)
-            ->with('success', 'Project created successfully.');
+        return $this->adminRedirect($request, 'Project created successfully.', 'admin.projects.index');
+    }
+
+    public function show(Project $project): View
+    {
+        $project->load('images');
+
+        return view('admin.projects.show', compact('project'));
     }
 
     public function edit(Project $project): View
@@ -69,7 +76,7 @@ class ProjectController extends Controller
         ]);
     }
 
-    public function update(Request $request, Project $project): RedirectResponse
+    public function update(Request $request, Project $project): RedirectResponse|JsonResponse
     {
         $validated = $this->validateProject($request, $project);
         $data = $this->payload($request, $validated, $project);
@@ -97,11 +104,17 @@ class ProjectController extends Controller
 
         $this->storeImages($project, $request);
 
-        return redirect()->route('admin.projects.edit', $project)
-            ->with('success', 'Project updated successfully.');
+        return $this->adminRedirect($request, 'Project updated successfully.', 'admin.projects.index');
     }
 
-    public function destroy(Project $project): RedirectResponse
+    public function toggle(Request $request, Project $project): RedirectResponse|JsonResponse
+    {
+        $project->update(['is_active' => ! $project->is_active]);
+
+        return $this->adminRedirect($request, 'Project status updated.', 'admin.projects.index');
+    }
+
+    public function destroy(Request $request, Project $project): RedirectResponse|JsonResponse
     {
         foreach ($project->images as $image) {
             ImageUpload::delete($image->image);
@@ -113,8 +126,7 @@ class ProjectController extends Controller
 
         $project->delete();
 
-        return redirect()->route('admin.projects.index')
-            ->with('success', 'Project deleted successfully.');
+        return $this->adminRedirect($request, 'Project deleted successfully.', 'admin.projects.index');
     }
 
     private function validateProject(Request $request, ?Project $project = null): array

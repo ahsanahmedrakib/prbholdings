@@ -10,9 +10,9 @@
         </form>
         <div class="flex items-center gap-2">
             <a href="{{ route('admin.projects.index') }}" class="admin-btn admin-btn-light">Reset</a>
-            <a href="{{ route('admin.projects.create') }}" class="admin-btn admin-btn-primary">
+            <button type="button" @click="$store.adminModal.show('{{ route('admin.projects.create') }}', 'New Project')" class="admin-btn admin-btn-primary">
                 <x-icon name="plus" class="size-4" /> Add Project
-            </a>
+            </button>
         </div>
     </div>
 
@@ -43,10 +43,10 @@
                             </td>
                             <td class="hidden max-w-40 truncate px-3 py-3.5 text-xs text-ink-600 md:table-cell sm:px-4">{{ $project->location }}</td>
                             <td class="px-3 py-3.5 sm:px-4">
-                                <span class="inline-flex rounded-full px-2 py-1 text-[9px] font-extrabold uppercase tracking-wide ring-1 {{ $project->status_class }} sm:px-2.5">{{ $project->status_label }}</span>
-                                @if (! $project->is_active)
-                                    <span class="ml-1 inline-flex rounded-full bg-ink-100 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wide text-ink-500">Hidden</span>
-                                @endif
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-flex rounded-full px-2 py-1 text-[9px] font-extrabold uppercase tracking-wide ring-1 {{ $project->status_class }} sm:px-2.5">{{ $project->status_label }}</span>
+                                    <x-admin-active-toggle :url="route('admin.projects.toggle', $project)" :active="$project->is_active" :label="$project->name" />
+                                </div>
                             </td>
                             <td class="hidden px-3 py-3.5 xl:table-cell sm:px-4">
                                 @if ($project->is_featured)
@@ -57,19 +57,13 @@
                             </td>
                             <td class="hidden px-3 py-3.5 text-[11px] text-ink-400 lg:table-cell sm:px-4">{{ $project->updated_at->format('d M Y') }}</td>
                             <td class="px-3 py-3.5 sm:px-5">
-                                <div class="flex items-center justify-end gap-1.5">
-                                    <a href="{{ route('projects.show', $project) }}" target="_blank" class="grid size-9 place-items-center rounded-lg border sm:size-8 border-ink-900/10 text-ink-500 transition hover:text-brand-700" title="View">
-                                        <x-icon name="eye" class="size-3.5" />
-                                    </a>
-                                    <a href="{{ route('admin.projects.edit', $project) }}" class="grid size-9 place-items-center rounded-lg border sm:size-8 border-ink-900/10 text-ink-500 transition hover:text-brand-700" title="Edit">
-                                        <x-icon name="edit" class="size-3.5" />
-                                    </a>
+                                <div class="flex items-center justify-end gap-2">
+                                    <x-admin-action-button variant="view" icon="eye" label="View" x-on:click="$store.adminModal.show('{{ route('admin.projects.show', $project) }}', 'Project Details')" />
+                                    <x-admin-action-button variant="edit" icon="edit" label="Edit" x-on:click="$store.adminModal.show('{{ route('admin.projects.edit', $project) }}', 'Edit Project')" />
                                     <form method="POST" action="{{ route('admin.projects.destroy', $project) }}" onsubmit="return confirm('Delete this project? This cannot be undone.');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="grid size-9 place-items-center rounded-lg border sm:size-8 border-accent-500/15 text-accent-500 transition hover:bg-accent-50" title="Delete">
-                                            <x-icon name="trash" class="size-3.5" />
-                                        </button>
+                                        <x-admin-action-button type="submit" variant="delete" icon="trash" label="Delete" />
                                     </form>
                                 </div>
                             </td>
@@ -79,7 +73,7 @@
                             <td colspan="6" class="px-5 py-16 text-center">
                                 <span class="mx-auto grid size-12 place-items-center rounded-full bg-ink-50 text-ink-400"><x-icon name="building" class="size-5" /></span>
                                 <p class="mt-3 text-sm font-semibold text-ink-600">No projects found</p>
-                                <a href="{{ route('admin.projects.create') }}" class="admin-btn admin-btn-primary mt-4">Create your first project</a>
+                                <button type="button" @click="$store.adminModal.show('{{ route('admin.projects.create') }}', 'New Project')" class="admin-btn admin-btn-primary mt-4">Create your first project</button>
                             </td>
                         </tr>
                     @endforelse

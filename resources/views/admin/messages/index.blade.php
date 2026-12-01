@@ -19,7 +19,7 @@
     <div class="overflow-hidden rounded-2xl border border-ink-900/5 bg-white shadow-sm">
         <div class="divide-y divide-ink-900/5">
             @forelse ($messages as $message)
-                <a href="{{ route('admin.messages.show', $message) }}" class="flex flex-col gap-3 px-5 py-4 transition hover:bg-ink-50/60 sm:flex-row sm:items-center sm:gap-4">
+                <button type="button" @click="$store.adminModal.show('{{ route('admin.messages.show', $message) }}', 'Enquiry Details')" class="flex w-full flex-col gap-3 px-5 py-4 text-left transition hover:bg-ink-50/60 sm:flex-row sm:items-center sm:gap-4">
                     <span class="grid size-10 shrink-0 place-items-center rounded-full {{ $message->is_read ? 'bg-ink-100 text-ink-500' : 'bg-brand-700 text-white shadow-lg shadow-brand-900/15' }}">
                         {{ strtoupper(substr($message->name, 0, 1)) }}
                     </span>
@@ -42,7 +42,7 @@
                         <span>{{ $message->created_at->diffForHumans() }}</span>
                         <x-icon name="chevron-right" class="size-4" />
                     </div>
-                </a>
+                </button>
             @empty
                 <div class="px-5 py-16 text-center">
                     <span class="mx-auto grid size-12 place-items-center rounded-full bg-ink-50 text-ink-400"><x-icon name="mail" class="size-5" /></span>

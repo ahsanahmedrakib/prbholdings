@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Amenity;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -31,14 +32,19 @@ class AmenityController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $validated = $this->validateAmenity($request);
         $validated['is_active'] = $request->boolean('is_active');
 
         Amenity::create($validated);
 
-        return redirect()->route('admin.amenities.index')->with('success', 'Amenity created successfully.');
+        return $this->adminRedirect($request, 'Amenity created successfully.', 'admin.amenities.index');
+    }
+
+    public function show(Amenity $amenity): View
+    {
+        return view('admin.amenities.show', compact('amenity'));
     }
 
     public function edit(Amenity $amenity): View
@@ -49,21 +55,28 @@ class AmenityController extends Controller
         ]);
     }
 
-    public function update(Request $request, Amenity $amenity): RedirectResponse
+    public function update(Request $request, Amenity $amenity): RedirectResponse|JsonResponse
     {
         $validated = $this->validateAmenity($request);
         $validated['is_active'] = $request->boolean('is_active');
 
         $amenity->update($validated);
 
-        return redirect()->route('admin.amenities.index')->with('success', 'Amenity updated successfully.');
+        return $this->adminRedirect($request, 'Amenity updated successfully.', 'admin.amenities.index');
     }
 
-    public function destroy(Amenity $amenity): RedirectResponse
+    public function toggle(Request $request, Amenity $amenity): RedirectResponse|JsonResponse
+    {
+        $amenity->update(['is_active' => ! $amenity->is_active]);
+
+        return $this->adminRedirect($request, 'Amenity status updated.', 'admin.amenities.index');
+    }
+
+    public function destroy(Request $request, Amenity $amenity): RedirectResponse|JsonResponse
     {
         $amenity->delete();
 
-        return redirect()->route('admin.amenities.index')->with('success', 'Amenity deleted successfully.');
+        return $this->adminRedirect($request, 'Amenity deleted successfully.', 'admin.amenities.index');
     }
 
     private function validateAmenity(Request $request): array

@@ -245,7 +245,7 @@
     @endif
 
     {{-- CTA --}}
-    <section class="relative overflow-hidden bg-brand-800 py-16 text-white lg:py-20">
+    <section class="cta-background relative overflow-hidden bg-brand-800 py-16 text-white lg:py-20" style="background-image: url('{{ asset('uploads/hero/shirin-garden.jpg') }}')">
         <div class="pattern-grid pointer-events-none absolute inset-0 opacity-30"></div>
         <div class="container-x relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div>

@@ -5,9 +5,9 @@
 @section('content')
     <div class="mb-5 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p class="min-w-0 text-xs text-ink-500">Signature amenities shown on the homepage and project pages.</p>
-        <a href="{{ route('admin.amenities.create') }}" class="admin-btn admin-btn-primary w-full shrink-0 sm:w-auto">
+        <button type="button" @click="$store.adminModal.show('{{ route('admin.amenities.create') }}', 'New Amenity')" class="admin-btn admin-btn-primary w-full shrink-0 sm:w-auto">
             <x-icon name="plus" class="size-4" /> Add Amenity
-        </a>
+        </button>
     </div>
 
     <div class="overflow-hidden rounded-2xl border border-ink-900/5 bg-white shadow-sm">
@@ -34,23 +34,16 @@
                             <td class="hidden max-w-xs px-3 py-3.5 text-xs text-ink-500 md:table-cell sm:px-4">{{ Str::limit($amenity->description, 80) ?: '—' }}</td>
                             <td class="hidden px-3 py-3.5 text-xs text-ink-500 lg:table-cell sm:px-4">{{ $amenity->sort_order }}</td>
                             <td class="px-3 py-3.5 sm:px-4">
-                                @if ($amenity->is_active)
-                                    <span class="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wide text-brand-700 ring-1 ring-brand-500/20">Active</span>
-                                @else
-                                    <span class="inline-flex rounded-full bg-ink-100 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wide text-ink-500">Hidden</span>
-                                @endif
+                                <x-admin-active-toggle :url="route('admin.amenities.toggle', $amenity)" :active="$amenity->is_active" :label="$amenity->title" />
                             </td>
                             <td class="px-3 py-3.5 sm:px-5">
-                                <div class="flex items-center justify-end gap-1.5">
-                                    <a href="{{ route('admin.amenities.edit', $amenity) }}" class="grid size-9 place-items-center rounded-lg border sm:size-8 border-ink-900/10 text-ink-500 transition hover:text-brand-700" title="Edit">
-                                        <x-icon name="edit" class="size-3.5" />
-                                    </a>
+                                <div class="flex items-center justify-end gap-2">
+                                    <x-admin-action-button variant="view" icon="eye" label="View" x-on:click="$store.adminModal.show('{{ route('admin.amenities.show', $amenity) }}', 'Amenity')" />
+                                    <x-admin-action-button variant="edit" icon="edit" label="Edit" x-on:click="$store.adminModal.show('{{ route('admin.amenities.edit', $amenity) }}', 'Edit Amenity')" />
                                     <form method="POST" action="{{ route('admin.amenities.destroy', $amenity) }}" onsubmit="return confirm('Delete this amenity?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="grid size-9 place-items-center rounded-lg border sm:size-8 border-accent-500/15 text-accent-500 transition hover:bg-accent-50" title="Delete">
-                                            <x-icon name="trash" class="size-3.5" />
-                                        </button>
+                                        <x-admin-action-button type="submit" variant="delete" icon="trash" label="Delete" />
                                     </form>
                                 </div>
                             </td>
@@ -60,7 +53,7 @@
                             <td colspan="5" class="px-5 py-16 text-center">
                                 <span class="mx-auto grid size-12 place-items-center rounded-full bg-ink-50 text-ink-400"><x-icon name="sparkles" class="size-5" /></span>
                                 <p class="mt-3 text-sm font-semibold text-ink-600">No amenities yet</p>
-                                <a href="{{ route('admin.amenities.create') }}" class="admin-btn admin-btn-primary mt-4">Add an amenity</a>
+                                <button type="button" @click="$store.adminModal.show('{{ route('admin.amenities.create') }}', 'New Amenity')" class="admin-btn admin-btn-primary mt-4">Add an amenity</button>
                             </td>
                         </tr>
                     @endforelse

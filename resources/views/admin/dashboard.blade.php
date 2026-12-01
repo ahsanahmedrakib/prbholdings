@@ -62,18 +62,18 @@
             <div class="rounded-2xl border border-ink-900/5 bg-white p-5 shadow-sm">
                 <h2 class="text-sm font-extrabold text-ink-900">Quick Actions</h2>
                 <div class="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
-                    <a href="{{ route('admin.projects.create') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-3 transition hover:border-brand-700/20 hover:bg-brand-50 sm:p-4">
+                    <button type="button" @click="$store.adminModal.show('{{ route('admin.projects.create') }}', 'New Project')" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-3 text-left transition hover:border-brand-700/20 hover:bg-brand-50 sm:p-4">
                         <span class="grid size-8 place-items-center rounded-lg bg-white text-brand-700 shadow-sm"><x-icon name="plus" class="size-4" /></span>
                         <span class="text-xs font-bold text-ink-700">Add Project</span>
-                    </a>
-                    <a href="{{ route('admin.hero-slides.create') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-3 transition hover:border-brand-700/20 hover:bg-brand-50 sm:p-4">
+                    </button>
+                    <button type="button" @click="$store.adminModal.show('{{ route('admin.hero-slides.create') }}', 'New Hero Slide')" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-3 text-left transition hover:border-brand-700/20 hover:bg-brand-50 sm:p-4">
                         <span class="grid size-8 place-items-center rounded-lg bg-white text-brand-700 shadow-sm"><x-icon name="image" class="size-4" /></span>
                         <span class="text-xs font-bold text-ink-700">Add Slide</span>
-                    </a>
-                    <a href="{{ route('admin.testimonials.create') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-3 transition hover:border-brand-700/20 hover:bg-brand-50 sm:p-4">
+                    </button>
+                    <button type="button" @click="$store.adminModal.show('{{ route('admin.testimonials.create') }}', 'New Testimonial')" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-3 text-left transition hover:border-brand-700/20 hover:bg-brand-50 sm:p-4">
                         <span class="grid size-8 place-items-center rounded-lg bg-white text-brand-700 shadow-sm"><x-icon name="quote" class="size-4" /></span>
                         <span class="text-xs font-bold text-ink-700">Add Review</span>
-                    </a>
+                    </button>
                     <a href="{{ route('admin.settings.edit') }}" class="flex flex-col gap-2 rounded-xl border border-ink-900/5 bg-ink-50 p-3 transition hover:border-brand-700/20 hover:bg-brand-50 sm:p-4">
                         <span class="grid size-8 place-items-center rounded-lg bg-white text-brand-700 shadow-sm"><x-icon name="settings" class="size-4" /></span>
                         <span class="text-xs font-bold text-ink-700">Edit Settings</span>
@@ -85,14 +85,14 @@
                 <h2 class="text-sm font-extrabold text-ink-900">Recently Updated</h2>
                 <div class="mt-4 space-y-3">
                     @forelse ($recentProjects as $project)
-                        <a href="{{ route('admin.projects.edit', $project) }}" class="flex items-center gap-3 rounded-xl border border-ink-900/5 p-2.5 transition hover:bg-ink-50">
+                        <button type="button" @click="$store.adminModal.show('{{ route('admin.projects.edit', $project) }}', 'Edit Project')" class="flex w-full items-center gap-3 rounded-xl border border-ink-900/5 p-2.5 text-left transition hover:bg-ink-50">
                             <img src="{{ $project->cover_image_url }}" alt="{{ $project->name }}" class="size-10 rounded-lg object-cover">
                             <div class="min-w-0 flex-1">
                                 <p class="truncate text-xs font-extrabold text-ink-900">{{ $project->name }}</p>
                                 <p class="text-[10px] text-ink-400">{{ $project->status_label }} · {{ $project->updated_at->diffForHumans() }}</p>
                             </div>
                             <x-icon name="chevron-right" class="size-4 text-ink-300" />
-                        </a>
+                        </button>
                     @empty
                         <p class="text-xs text-ink-400">No projects yet.</p>
                     @endforelse
