@@ -319,6 +319,104 @@
         </div>
     </section>
 
+    {{-- Construction progress --}}
+    <section class="relative overflow-hidden bg-cream py-20 lg:py-28">
+        <div class="pattern-dots pointer-events-none absolute -right-10 bottom-16 size-80 opacity-60"></div>
+        <div class="section-blob -left-24 top-10 size-72 bg-brand-200/40"></div>
+
+        <div class="container-x relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
+            <div class="relative mx-auto w-full max-w-xl lg:max-w-none" data-reveal="left">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-stretch">
+                    <div class="flex flex-col gap-4">
+                        <div
+                            class="relative aspect-4/3 overflow-hidden rounded-[2rem] border border-ink-900/10 bg-cream shadow-xl shadow-ink-950/10 sm:aspect-auto sm:flex-1">
+                            <img src="{{ asset('uploads/construction/construction-illustration.svg') }}"
+                                alt="Illustration of a residential building under construction with a tower crane"
+                                loading="lazy" class="absolute inset-0 h-full w-full object-cover">
+                            <span
+                                class="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-brand-800 shadow-sm backdrop-blur">
+                                <x-icon name="building" class="size-3 text-brand-700" />
+                                Under construction
+                            </span>
+                        </div>
+
+                        <div
+                            class="relative shrink-0 overflow-hidden rounded-[2rem] border border-ink-900/10 bg-ink-900 shadow-xl shadow-ink-950/15">
+                            <img src="{{ asset('uploads/construction/construction.jpeg') }}"
+                                alt="Construction work in progress at a PRB Holdings development" loading="lazy"
+                                class="aspect-4/3 w-full object-cover">
+                            <span
+                                class="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink-950/65 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-white backdrop-blur">
+                                <x-icon name="image" class="size-3 text-gold-300" />
+                                Project still
+                            </span>
+                            <div class="pointer-events-none absolute inset-x-3 bottom-3 text-white">
+                                <div class="w-fit rounded-xl bg-brand-800/90 px-3 py-2 backdrop-blur">
+                                    <p class="font-display text-lg leading-none text-gold-300">24/7</p>
+                                    <p class="mt-1 text-[8px] font-extrabold uppercase tracking-[0.15em] text-white/70">
+                                        Site supervision</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        class="relative mx-auto w-full max-w-xs overflow-hidden rounded-[2rem] border border-ink-900/10 bg-ink-950 shadow-2xl shadow-ink-950/25 sm:max-w-none">
+                        <video class="aspect-9/16 w-full object-cover"
+                            poster="{{ asset('uploads/construction/construction.jpeg') }}" controls playsinline
+                            preload="none" aria-label="Construction progress at a PRB Holdings site">
+                            <source src="{{ asset('uploads/construction/construction.mp4') }}" type="video/mp4">
+                            Your browser does not support embedded video.
+                            <a href="{{ asset('uploads/construction/construction.mp4') }}">Download the site video</a>.
+                        </video>
+                        <span
+                            class="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-2 rounded-full bg-ink-950/70 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-white backdrop-blur">
+                            <span class="relative flex size-1.5">
+                                <span
+                                    class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-75"></span>
+                                <span class="relative inline-flex size-1.5 rounded-full bg-accent-400"></span>
+                            </span>
+                            Live
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div data-reveal="right">
+                <span class="eyebrow">On Site</span>
+                <h2 class="display-title mt-4 text-balance">Construction is <span class="italic text-accent-600">running.</span>
+                </h2>
+                <p class="mt-5 text-sm leading-relaxed text-ink-500 sm:text-base">
+                    Follow the progress of our active developments — from foundation to finishing. Watch how every PRB
+                    address is engineered with care, precision and honest craftsmanship.
+                </p>
+
+                <div class="mt-8 grid gap-3 sm:grid-cols-2">
+                    @foreach (['Quality materials', 'Expert site supervision', 'Transparent timelines', 'Safety-first worksite'] as $point)
+                        <p
+                            class="flex items-center gap-2.5 rounded-2xl border border-brand-700/10 bg-white px-4 py-3 text-xs font-bold text-ink-700">
+                            <span class="grid size-6 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-700">
+                                <x-icon name="check" class="size-3.5" />
+                            </span>
+                            {{ $point }}
+                        </p>
+                    @endforeach
+                </div>
+
+                <div class="mt-8 flex flex-wrap items-center gap-3">
+                    <a href="{{ route('projects.index', ['status' => 'ongoing']) }}" class="btn-primary btn-shine">
+                        View Ongoing Projects
+                        <x-icon name="arrow-right" class="size-4" />
+                    </a>
+                    <a href="{{ route('contact') }}" class="btn-outline">
+                        Book a Site Visit
+                        <x-icon name="calendar" class="size-4" />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     {{-- Amenities --}}
     <section class="relative overflow-hidden bg-ink-950 py-20 text-white lg:py-28">
         <div class="pattern-grid pointer-events-none absolute inset-0 opacity-40"></div>

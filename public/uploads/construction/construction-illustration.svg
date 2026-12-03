@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-labelledby="constructionTitle">
+    <title id="constructionTitle">Illustration of a residential building under construction with a tower crane</title>
+
+    <defs>
+        <pattern id="blueprintGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0v40" fill="none" stroke="#007048" stroke-width="1"/>
+        </pattern>
+        <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ddc06c" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#ddc06c" stop-opacity="0"/>
+        </radialGradient>
+    </defs>
+
+    <rect width="400" height="400" fill="#f8f4ec"/>
+    <rect width="400" height="400" fill="url(#blueprintGrid)" opacity="0.07"/>
+
+    <!-- Sun -->
+    <circle cx="76" cy="64" r="52" fill="url(#sunGlow)"/>
+    <circle cx="76" cy="64" r="25" fill="#ddc06c" fill-opacity="0.45" stroke="#c2932f" stroke-width="2"/>
+    <g stroke="#c2932f" stroke-width="2" stroke-linecap="round" opacity="0.8">
+        <path d="M76 22v-9"/>
+        <path d="M76 115v-9"/>
+        <path d="M34 64h-9"/>
+        <path d="M127 64h-9"/>
+        <path d="M46 34l-6-6"/>
+        <path d="M112 100l-6-6"/>
+        <path d="M106 34l6-6"/>
+        <path d="M40 100l6-6"/>
+    </g>
+
+    <!-- Cloud -->
+    <path d="M148 66c2-10 15-13 21-6 7-7 21-3 21 7h-42z" fill="none" stroke="#789788" stroke-width="2"
+        stroke-linejoin="round" opacity="0.6"/>
+    <path d="M178 84c2-7 11-9 15-4 5-5 15-2 15 5h-30z" fill="none" stroke="#789788" stroke-width="2"
+        stroke-linejoin="round" opacity="0.45"/>
+
+    <!-- Birds -->
+    <g fill="none" stroke="#436157" stroke-width="1.6" stroke-linecap="round" opacity="0.45">
+        <path d="M246 52q4-5 8 0q4-5 8 0"/>
+        <path d="M268 66q3-4 6 0q3-4 6 0"/>
+    </g>
+
+    <!-- Ground -->
+    <path d="M20 340h360" stroke="#007048" stroke-width="2.5" stroke-linecap="round"/>
+    <g stroke="#007048" stroke-width="1.4" stroke-linecap="round" opacity="0.22">
+        <path d="M34 340l-8 10"/>
+        <path d="M70 340l-8 10"/>
+        <path d="M106 340l-8 10"/>
+        <path d="M142 340l-8 10"/>
+        <path d="M178 340l-8 10"/>
+        <path d="M214 340l-8 10"/>
+        <path d="M250 340l-8 10"/>
+        <path d="M286 340l-8 10"/>
+        <path d="M322 340l-8 10"/>
+        <path d="M358 340l-8 10"/>
+    </g>
+
+    <!-- Building -->
+    <rect x="54" y="140" width="178" height="200" fill="#ecf9f2" stroke="#007048" stroke-width="2.5"
+        stroke-linejoin="round"/>
+    <rect x="46" y="128" width="194" height="14" rx="3" fill="#d0f3e2" stroke="#007048" stroke-width="2.5"/>
+
+    <g stroke="#007048" stroke-width="2" opacity="0.55">
+        <path d="M54 184h178"/>
+        <path d="M54 228h178"/>
+        <path d="M54 272h178"/>
+    </g>
+
+    <!-- Completed floors windows -->
+    <g fill="#ffffff" stroke="#007048" stroke-width="1.6" stroke-opacity="0.75">
+        <rect x="70" y="196" width="20" height="20" rx="2"/>
+        <rect x="102" y="196" width="20" height="20" rx="2"/>
+        <rect x="134" y="196" width="20" height="20" rx="2"/>
+        <rect x="166" y="196" width="20" height="20" rx="2"/>
+        <rect x="198" y="196" width="20" height="20" rx="2"/>
+
+        <rect x="70" y="240" width="20" height="20" rx="2"/>
+        <rect x="102" y="240" width="20" height="20" rx="2"/>
+        <rect x="134" y="240" width="20" height="20" rx="2"/>
+        <rect x="166" y="240" width="20" height="20" rx="2"/>
+        <rect x="198" y="240" width="20" height="20" rx="2"/>
+    </g>
+
+    <!-- Ground-floor entrance -->
+    <rect x="126" y="294" width="34" height="46" rx="2" fill="#d0f3e2" stroke="#007048" stroke-width="2"/>
+    <path d="M143 294v46" stroke="#007048" stroke-width="1.6" opacity="0.6"/>
+    <path d="M68 340v-26h40v26" fill="none" stroke="#007048" stroke-width="2" stroke-opacity="0.55"/>
+    <path d="M60 340h-14" stroke="#007048" stroke-width="2" stroke-linecap="round" opacity="0.35"/>
+
+    <!-- Unfinished top floor frame (progress highlighted in gold) -->
+    <g stroke="#c2932f" stroke-width="2" stroke-linecap="round">
+        <path d="M72 184v-44"/>
+        <path d="M104 184v-44"/>
+        <path d="M136 184v-44"/>
+        <path d="M168 184v-44"/>
+        <path d="M200 184v-44"/>
+        <path d="M72 162l32-22"/>
+        <path d="M136 162l32-22"/>
+        <path d="M200 162l-32 22"/>
+    </g>
+
+    <!-- Scaffolding -->
+    <g stroke="#c2932f" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.85">
+        <path d="M240 140v200"/>
+        <path d="M264 140v200"/>
+        <path d="M240 170h24"/>
+        <path d="M240 208h24"/>
+        <path d="M240 246h24"/>
+        <path d="M240 284h24"/>
+        <path d="M240 322h24"/>
+        <path d="M240 170l24 38"/>
+        <path d="M264 208l-24 38"/>
+        <path d="M240 246l24 38"/>
+        <path d="M264 284l-24 38"/>
+    </g>
+
+    <!-- Tower crane -->
+    <g fill="none" stroke="#a87526" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M304 336V96"/>
+        <path d="M324 336V96"/>
+        <path d="M304 96h20"/>
+        <path d="M298 336h32l-5 10h-22z" fill="#ddc06c"/>
+    </g>
+    <g fill="none" stroke="#a87526" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8">
+        <path
+            d="M304 120h20M304 144h20M304 168h20M304 192h20M304 216h20M304 240h20M304 264h20M304 288h20M304 312h20"/>
+        <path
+            d="M304 120L324 96M304 144L324 120M304 168L324 144M304 192L324 168M304 216L324 192M304 240L324 216M304 264L324 240M304 288L324 264M304 312L324 288M304 336L324 312"/>
+    </g>
+
+    <!-- Crane cab and jib -->
+    <rect x="300" y="88" width="28" height="24" rx="3" fill="#ddc06c" stroke="#a87526" stroke-width="2"/>
+    <path d="M314 88V58" stroke="#a87526" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M158 100h190" stroke="#a87526" stroke-width="3" stroke-linecap="round"/>
+    <path d="M314 58L164 100" stroke="#a87526" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+    <path d="M314 58l36 42" stroke="#a87526" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/>
+    <rect x="342" y="100" width="14" height="20" rx="2" fill="#a87526"/>
+
+    <!-- Trolley and lifted beam -->
+    <rect x="196" y="96" width="16" height="8" rx="2" fill="#007048"/>
+    <path d="M204 104v70" stroke="#374e46" stroke-width="1.6"/>
+    <path d="M204 174l-16 10" stroke="#374e46" stroke-width="1.4"/>
+    <path d="M204 174l16 10" stroke="#374e46" stroke-width="1.4"/>
+    <rect x="182" y="184" width="44" height="12" rx="2" fill="#007048" stroke="#032b1e" stroke-width="1.5"/>
+
+    <!-- Accent marks -->
+    <g stroke="#e21f40" stroke-width="2" stroke-linecap="round" opacity="0.8">
+        <path d="M266 140v-16"/>
+        <path d="M258 132h16"/>
+    </g>
+    <g stroke="#007048" stroke-width="1.6" stroke-linecap="round" opacity="0.35">
+        <path d="M54 356h178"/>
+        <path d="M54 350v12"/>
+        <path d="M232 350v12"/>
+    </g>
+</svg>
