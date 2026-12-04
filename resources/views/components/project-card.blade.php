@@ -6,7 +6,7 @@
             src="{{ $project->cover_image_url }}"
             alt="{{ $project->name }}"
             loading="lazy"
-            class="h-full w-full object-cover transition duration-[1100ms] ease-out group-hover:scale-110"
+            class="h-full w-full object-cover transition duration-1100 ease-out group-hover:scale-110"
         >
         <div class="absolute inset-0 bg-linear-to-t from-ink-950/90 via-ink-950/15 to-transparent"></div>
 

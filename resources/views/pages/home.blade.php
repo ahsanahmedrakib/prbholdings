@@ -46,7 +46,7 @@
                                             <h1
                                                 class="mt-6 font-display text-[clamp(2.25rem,10vw,2.65rem)] font-medium leading-[0.95] tracking-tight text-white text-balance sm:text-6xl lg:text-[5.2rem] xl:text-[5.8rem]">
                                                 {{ implode(' ', $titleWords) }}
-                                                <span class="relative whitespace-normal break-words italic text-accent-300 sm:whitespace-nowrap">
+                                                <span class="relative whitespace-normal wrap-break-word italic text-accent-300 sm:whitespace-nowrap">
                                                     {{ $lastWord }}
                                                     <span
                                                         class="absolute -bottom-2 left-0 h-px w-full bg-linear-to-r from-accent-400/80 to-transparent"></span>
@@ -329,7 +329,7 @@
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-stretch">
                     <div class="flex flex-col gap-4">
                         <div
-                            class="relative aspect-4/3 overflow-hidden rounded-[2rem] border border-ink-900/10 bg-cream shadow-xl shadow-ink-950/10 sm:aspect-auto sm:flex-1">
+                            class="relative aspect-4/3 overflow-hidden rounded-4xl border border-ink-900/10 bg-cream shadow-xl shadow-ink-950/10 sm:aspect-auto sm:flex-1">
                             <img src="{{ asset('uploads/construction/construction-illustration.svg') }}"
                                 alt="Illustration of a residential building under construction with a tower crane"
                                 loading="lazy" class="absolute inset-0 h-full w-full object-cover">
@@ -341,7 +341,7 @@
                         </div>
 
                         <div
-                            class="relative shrink-0 overflow-hidden rounded-[2rem] border border-ink-900/10 bg-ink-900 shadow-xl shadow-ink-950/15">
+                            class="relative shrink-0 overflow-hidden rounded-4xl border border-ink-900/10 bg-ink-900 shadow-xl shadow-ink-950/15">
                             <img src="{{ asset('uploads/construction/construction.jpeg') }}"
                                 alt="Construction work in progress at a PRB Holdings development" loading="lazy"
                                 class="aspect-4/3 w-full object-cover">
@@ -361,7 +361,7 @@
                     </div>
 
                     <div
-                        class="relative mx-auto w-full max-w-xs overflow-hidden rounded-[2rem] border border-ink-900/10 bg-ink-950 shadow-2xl shadow-ink-950/25 sm:max-w-none">
+                        class="relative mx-auto w-full max-w-xs overflow-hidden rounded-4xl border border-ink-900/10 bg-ink-950 shadow-2xl shadow-ink-950/25 sm:max-w-none">
                         <video class="aspect-9/16 w-full object-cover"
                             poster="{{ asset('uploads/construction/construction.jpeg') }}" controls playsinline
                             preload="none" aria-label="Construction progress at a PRB Holdings site">

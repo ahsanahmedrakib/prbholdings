@@ -28,7 +28,7 @@
                             <td class="px-3 py-3.5 sm:px-5">
                                 <div class="flex items-center gap-2 sm:gap-3">
                                     <span class="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 sm:size-10"><x-icon :name="$amenity->icon" class="size-5" /></span>
-                                    <span class="min-w-0 break-words text-xs font-extrabold text-ink-900">{{ $amenity->title }}</span>
+                                    <span class="min-w-0 wrap-break-word text-xs font-extrabold text-ink-900">{{ $amenity->title }}</span>
                                 </div>
                             </td>
                             <td class="hidden max-w-xs px-3 py-3.5 text-xs text-ink-500 md:table-cell sm:px-4">{{ Str::limit($amenity->description, 80) ?: '—' }}</td>

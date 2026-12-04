@@ -122,7 +122,7 @@
                             class="hidden items-center gap-2 rounded-full border border-ink-900/10 bg-white px-4 py-2 text-xs font-bold text-ink-600 transition hover:text-brand-800 sm:flex">
                             <x-icon name="arrow-up-right" class="size-3.5" /> Live Site
                         </a>
-                        <div class="flex min-w-0 max-w-[9rem] items-center gap-2.5 rounded-full bg-ink-50 py-1.5 pl-1.5 pr-4 sm:max-w-none">
+                        <div class="flex min-w-0 max-w-36 items-center gap-2.5 rounded-full bg-ink-50 py-1.5 pl-1.5 pr-4 sm:max-w-none">
                             <span
                                 class="grid size-8 shrink-0 place-items-center rounded-full bg-brand-700 text-xs font-extrabold text-white">{{ strtoupper(substr(auth('admin')->user()->name ?? 'A', 0, 1)) }}</span>
                             <div class="min-w-0 leading-tight">

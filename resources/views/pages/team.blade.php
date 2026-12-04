@@ -26,7 +26,7 @@
             @forelse ($teamGroups as $category => $members)
                 <div class="mt-16 first:mt-14">
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 sm:gap-4" data-reveal>
-                        <h3 class="min-w-0 break-words font-display text-2xl font-medium text-ink-900 sm:text-3xl">
+                        <h3 class="min-w-0 wrap-break-word font-display text-2xl font-medium text-ink-900 sm:text-3xl">
                             {{ $members->first()->category_label }}
                         </h3>
                         <span class="hidden h-px flex-1 bg-ink-900/10 sm:block"></span>
